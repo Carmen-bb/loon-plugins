@@ -175,7 +175,7 @@
       }
       try {
         // Loon $httpClient timeout is in milliseconds; Egern/Stash use seconds.
-        // On Loon, route the translate request via the Final policy group so
+        // On Loon, route the translate request via the Proxy policy group so
         // it reaches Google through the proxy instead of a direct route.
         var isLoon = typeof $loon === "string";
         var requestOptions = {
@@ -184,7 +184,7 @@
           body: body,
           timeout: isLoon ? timeoutSeconds * 1000 : timeoutSeconds
         };
-        if (isLoon) requestOptions.node = "Final";
+        if (isLoon) requestOptions.node = "Proxy";
         httpClient.post(requestOptions, function (error, httpResponse, data) {
           if (settled) return;
           settled = true;
