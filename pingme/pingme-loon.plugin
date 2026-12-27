@@ -1,16 +1,18 @@
 #!name=PingMe自动化任务
-#!desc=PingMe自动化签到+视频奖励，每三個鐘自動運行一次。匯入後打開PingMe一次抓取帳號，之後自動簽到。bb為老公專屬製作。
+#!desc=PingMe自动化签到+视频奖励，運行時間可喺插件參數自定義（預設每三個鐘一次）。匯入後打開PingMe一次抓取帳號，之後自動簽到。bb為老公專屬製作。
 #!author=bb
 #!homepage=https://github.com/chanman615/loon-plugins
 #!icon=https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
 #!category=签到
+#!loon_version=3.5.1(983)
 
 [Argument]
 CAPTURE = switch,true,tag=帳號抓取,desc=開啟後打開PingMe時自動抓取帳號；抓到後可關閉
+CRON_TASK = input,"0 */3 * * *",type=string,tag=運行時間,desc=Cron表達式（分 時 日 月 星期），預設每三個鐘一次；例如每日08:20同20:20填 20 8,20 * * *
 
 [Script]
-http-request ^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus script-path=https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Scripts/PingMe.js, tag=PingMe帳號抓取, timeout=10, enable={CAPTURE}
-cron "0 */3 * * *" script-path=https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Scripts/PingMe.js, tag=PingMe定時任務, timeout=300
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus/ then script("https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Scripts/PingMe.js") with enable=${CAPTURE}, timeout=10, tag="PingMe帳號抓取"
+cron ${CRON_TASK} then script("https://raw.githubusercontent.com/158212892/QuantumultXMark/refs/heads/main/My/Scripts/PingMe.js") with timeout=300, tag="PingMe定時任務"
 
 [Mitm]
 hostname = api.pingmeapp.net
