@@ -1,5 +1,5 @@
-#!name=Egern DNS 分流（Loon 近似版）
-#!desc=由 Carmen 嘅 Egern DNS 分流轉換：國內域名用阿里/騰訊 DoH、Apple 用系統 DNS；海外域名唔指定 DNS，用返 Loon 全局 DNS。Loon Host Map 唔支援規則集引用，原 Egern 用規則集（China/Global/Direct 等大列表）嘅部分改用域名通配近似，覆蓋唔到列表入面每個域名；未命中嘅域名用返 Loon 全局 DNS。
+#!name=DNS 分流
+#!desc=中國域名用阿里/騰訊 DoH、Apple 用 223.5.5.5+119.29.29.29、海外域名用 Loon 全局 DNS。bb 每小時監測補漏。
 #!tag=DNS
 #!system=iOS,iPadOS
 #!loon_version=3.5.1(992)
