@@ -1,5 +1,5 @@
 #!name=拼多多打卡
-#!desc=自动获取CK，每日08:00自动完成百亿补贴会员打卡和消费券点亮。导入后打开拼多多App进百亿补贴会员打卡页一次抓登录凭证，再进一次百亿补贴消费券页抓点亮入口参数。原脚本 ZenmoFeiShi/Qx pdddk.js v1.2.0，Egern适配 iBL3ND，Loon适配 bb。。bb為老公專屬製作。
+#!desc=自动获取CK，每日08:00自动完成百亿补贴会员打卡和消费券点亮。导入后打开拼多多App进百亿补贴会员打卡页一次抓登录凭证，再进一次百亿补贴消费券页抓点亮入口参数。原脚本 ZenmoFeiShi/Qx pdddk.js v1.2.0，Egern适配 iBL3ND，Loon适配 bb。bb為老公專屬製作。
 #!author=Carmen
 #!homepage=https://github.com/Carmen-bb/loon-plugins
 #!icon=https://iili.io/o52Mdge.png
