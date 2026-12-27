@@ -1,4 +1,6 @@
 #!name=MissAV 网页净化（Loon版）
+#!author=Carmen
+#!homepage=https://github.com/Carmen-bb/loon-plugins
 #!desc=MissAV 网页去广告/弹窗净化。由 Egern 模块转换；原模块脚本 ddgksf2013.top/scripts/missav.ads.js 已失效（跳轉回首頁），改用持續維護嘅 Adblock4limbo 注入腳本，匹配範圍同域名與原模組一致。
 #!tag=Enhancement
 #!system=iOS,iPadOS

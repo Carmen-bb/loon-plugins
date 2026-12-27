@@ -1,7 +1,7 @@
 #!name = YouTube 去廣告增強版
 #!desc = YouTube 去廣告與增強，英文字幕自動翻譯繁體（單句顯示、隱藏[音樂]標記），翻譯策略組可自選。bb 為老公專屬製作。
-#!author = bb
-#!homepage = https://github.com/Carmen-bb/loon-plugins
+#!author=Carmen
+#!homepage=https://github.com/Carmen-bb/loon-plugins
 #!openUrl = https://apps.apple.com/app/id544007664
 #!icon = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/04ProxySoft/Youtube.png
 #!loon_version = 3.5.1(983)
