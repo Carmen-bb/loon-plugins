@@ -1,0 +1,27 @@
+#!name=BiliBili每日等级任务
+#!desc=定时任务及Cookie获取
+#!author=MartinsKing（@ClydeTime）
+#!homepage=https://github.com/ClydeTime/BiliBili/tree/master
+#!icon=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/database/icon_Avatar.png
+#!category=MK
+
+# 使用APP获取cookie,保持 script_APP 开启,如检测到cookie变更会自动更新
+# 使用扫码获取cookie,保持 script_QrCode 开启,打开APP后根据推送提示操作;此方式cookie存活较长,使用后需关闭,失效后再次打开
+# 两种获取方式不可兼用
+# 大会员用户可开启 bigPoint 获取观看剧集大积分,非大会员忽略
+# 每日等级任务于每天 7:30 自动执行,请打开Loon通知
+# Boxjs订阅: https://raw.githubusercontent.com/ClydeTime/BiliBili/main/boxjs/BiliBili.boxjs.json
+
+[Argument]
+script_QrCode = switch,false,tag=B站 Cookie(扫码),desc=是否启用扫码获取Cookie
+script_APP = switch,true,tag=B站 Cookie(APP),desc=是否启用APP获取Cookie
+bigPoint = switch,false,tag=#B站观看剧集大积分,desc=是否启用观看剧集大积分任务
+
+[Script]
+cron "30 7 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站每日等级任务, timeout=15
+cron "41 7 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站观看剧集大积分, enable={bigPoint}, timeout=15
+http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站Cookie(扫码), timeout=30, enable={script_QrCode}
+http-request ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站Cookie(APP), enable={script_APP}
+
+[Mitm]
+hostname = app.bilibili.com
