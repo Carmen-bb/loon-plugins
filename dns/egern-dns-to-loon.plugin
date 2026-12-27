@@ -1,7 +1,7 @@
 #!name=DNS 分流
 #!author=Carmen
 #!homepage=https://github.com/Carmen-bb/loon-plugins
-#!desc=中國域名用阿里/騰訊 DoH、Apple 用 223.5.5.5+119.29.29.29、海外域名用 Loon 全局 DNS。bb 每小時監測補漏。
+#!desc=中國域名用阿里/騰訊 DoH、Apple 用 223.5.5.5+119.29.29.29、海外域名用 Loon 全局 DNS。bb 每小時監測補漏。。bb為老公專屬製作。
 #!tag=DNS
 #!system=iOS,iPadOS
 #!loon_version=3.5.1(992)
