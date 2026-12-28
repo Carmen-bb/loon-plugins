@@ -40,6 +40,8 @@
     __stashRealDone(value === undefined ? {} : value);
   }
   var __stashArgument = typeof $argument === "undefined" ? "" : $argument;
+  var __ytLogEnabled = (function () { try { var a = typeof __stashArgument === "string" ? JSON.parse(__stashArgument) : __stashArgument; var v = a && a.enableLog; return v === true || v === "true" || v === 1 || v === "1"; } catch (e) { return false; } })();
+  if (!__ytLogEnabled) __stashRealConsole = { log: function () {} };
   var __stashRequest = $request;
   var __stashResponse = typeof $response === "undefined" ? undefined : $response;
   try {

@@ -20,7 +20,7 @@
   }
 
   function log(message) {
-    try { realConsole.log(TAG + " " + message); } catch (error) {}
+    try { var a = parseArgument(); var v = a && a.enableLog; if (!(v === true || v === "true" || v === 1 || v === "1")) return; realConsole.log(TAG + " " + message); } catch (error) {}
   }
 
   function safe(value) {
