@@ -1,0 +1,27 @@
+#!name = Pornhub 網頁去廣告
+#!desc = 封鎖 Pornhub 廣告網絡域名，隱藏網頁廣告容器，淨化網頁。bb為老公專屬製作。
+#!author = Carmen
+#!homepage = https://github.com/Carmen-bb/loon-plugins
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-29
+
+[Rule]
+DOMAIN-SUFFIX,trafficjunky.net,REJECT
+DOMAIN-SUFFIX,trafficjunky.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,exosrv.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,plugrush.com,REJECT
+DOMAIN-SUFFIX,adnium.com,REJECT
+DOMAIN-SUFFIX,ero-advertising.com,REJECT
+DOMAIN-SUFFIX,trafficstars.com,REJECT
+DOMAIN-SUFFIX,clickadu.com,REJECT
+DOMAIN-SUFFIX,adsterra.com,REJECT
+DOMAIN-SUFFIX,popads.net,REJECT
+DOMAIN-SUFFIX,popcash.net,REJECT
+
+[Script]
+response if ${url} ~= /^https?:\/\/[^\/]*pornhub\.com\// then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/pornhub/pornhub-ads.js") with requires_body=true, timeout=10, tag="Pornhub 網頁去廣告"
+
+[Mitm]
+hostname = *.pornhub.com, pornhub.com
