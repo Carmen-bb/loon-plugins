@@ -3,7 +3,7 @@
 # 並移除 *.bilivideo.com MITM，避免解密影片流量；去廣告/CDN優化/空降助手保留。
 #!name=嗶哩嗶哩增強（國內 CDN 版·修復版）
 #!author=Carmen
-#!desc=拜託，冇廣告嘅嗶哩嗶哩真係超正。bb為老公專屬製作。
+#!desc=冇廣告嘅嗶哩嗶哩真係超正。空降助手策略指向下面「代理指向的策略」揀嘅策略組。bb為老公專屬製作。
 #!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!homepage=https://github.com/Carmen-bb/loon-plugins
 #!tag=Enhancement
