@@ -19,12 +19,14 @@ blockUpload = switch,false,tag=隱藏上傳按鈕,desc=隱藏 YouTube 上傳按�
 blockVerticalLive = switch,false,tag=隱藏豎屏直播,desc=隱藏主頁豎屏直播
 homeFeedPatch = switch,true,tag=首頁資訊流補強,desc=額外清理首頁 Sponsored 廣告
 captionLang = select,"zh-Hant","yue","off","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文，yue 係粵語（廣東話）
-translateNode = select,"Proxy","AI","Facebook","Talkatone","APNS","DIRECT",tag=字幕翻譯策略組,desc=翻譯請求經邊個策略組出去（粵語用 Google，其他語言用 DeepL），預設係 Proxy
 lyricLang = select,"off","zh-Hans","zh-Hant","yue","en","ja","ko",tag=歌詞翻譯語言,desc=YouTube Music 歌詞翻譯，預設係關閉
 playbackRegion = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放請求地區,desc=original 保持原地區，淨係改播放請求嘅 gl 參數，出口 IP 唔變，唔影響去廣告
 enableLog = switch,false,tag=日誌,desc=開啟腳本日誌輸出，預設係關閉，要查問題先好開
 
 [Rule]
+DOMAIN,translate.googleapis.com,PROXY
+DOMAIN,translate.google.com,PROXY
+DOMAIN,www2.deepl.com,PROXY
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
@@ -36,7 +38,7 @@ request if ${url} ~= /^https?:\/\/(?:youtubei\.googleapis\.com|(?:www\.|m\.|musi
 response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube 響應"
 response if ${url} ~= /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(?:config|log_event)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube Key"
 response if ${url} ~= /^https?:\/\/[A-Za-z0-9_-]+\.googlevideo\.com\/initplayback(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js", {${autoHd}, ${blockAi}, ${blockGames}, ${blockShorts}, ${blockStore}, ${blockUpload}, ${blockVerticalLive}, ${homeFeedPatch}, ${captionLang}, ${lyricLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="YouTube UMP"
-response if ${url} ~= /^https?:\/\/(?:www\.|m\.|music\.)?youtube\.com\/api\/timedtext(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js", {${captionLang}, ${translateNode}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=20, tag="YouTube 字幕翻譯"
+response if ${url} ~= /^https?:\/\/(?:www\.|m\.|music\.)?youtube\.com\/api\/timedtext(?:\?.*)?$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js", {${captionLang}, ${enableLog}}) with requires_body=true, binary_body_mode=true, timeout=20, tag="YouTube 字幕翻譯"
 
 [Mitm]
 hostname = rr*.googlevideo.com, s.youtube.com, www.youtube.com, m.youtube.com, music.youtube.com, youtubei.googleapis.com

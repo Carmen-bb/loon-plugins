@@ -21,7 +21,7 @@ purifyComment=switch,true,tag=過濾置頂留言廣告
 optimizeRequest=switch,true,tag=優化留言區載入
 bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
-bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議設定做代理策略
+bsbPolicy=input,"PROXY",tag=空降助手策略,desc=唔使改，跟下面「代理指向的策略」揀就得
 optimizeCdn=switch,true,tag=優化 CDN（國內）
 cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，配合 BTR 多線程自動揀最快，唔使手動揀
 btr=switch,false,tag=BTR 多線程下載（已停用：原腳本 timeout 單位錯誤會令播放卡死，唔好開啟）
@@ -29,6 +29,7 @@ blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字�
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
 [Rule]
+DOMAIN,bsb.prts.cc,PROXY
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT

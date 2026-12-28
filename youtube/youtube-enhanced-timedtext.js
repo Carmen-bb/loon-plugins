@@ -179,7 +179,7 @@
         // On Loon, route the translate request via the Proxy policy group so
         // it reaches Google through the proxy instead of a direct route.
         var isLoon = typeof $loon === "string";
-        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "Proxy";
+        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "PROXY";
         var requestOptions = {
           url: url,
           headers: headers,
@@ -448,7 +448,7 @@
     var options = parseArgument();
     // Default to traditional Chinese if the plugin argument did not arrive.
     var target = normalizeLanguage(options.captionLang || "zh-Hant");
-    try { globalThis.__ytTranslateNode = options.translateNode || "Proxy"; } catch (e) {}
+    try { globalThis.__ytTranslateNode = options.translateNode || "PROXY"; } catch (e) {}
     var response = typeof $response === "undefined" ? {} : ($response || {});
     var originalBody = response.body;
     var body = textOf(originalBody);
