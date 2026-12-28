@@ -1,5 +1,5 @@
 #!name = YouTube 去廣告增強版
-#!desc = YouTube 去廣告與增強，英文字幕自動翻譯繁體（單句顯示、隱藏[音樂]標記），翻譯策略組可自選，播放請求地區可自選。bb為老公專屬製作。
+#!desc = YouTube 去廣告同增強，英文字幕自動翻譯做繁體（單句顯示、隱藏 [音樂] 標記），翻譯策略組可以自選，播放請求地區都可以自選。bb為老公專屬製作。
 #!author=Carmen
 #!homepage=https://github.com/Carmen-bb/loon-plugins
 #!openUrl = https://apps.apple.com/app/id544007664
@@ -10,21 +10,21 @@
 #!type = normal
 
 [Argument]
-autoHd = switch,false,tag=自動最高畫質,desc=自動選擇 YouTube 最高畫質
+autoHd = switch,false,tag=自動最高畫質,desc=自動揀 YouTube 最高畫質
 blockAi = switch,false,tag=隱藏智能助手,desc=隱藏 YouTube 智能助手
 blockGames = switch,false,tag=隱藏內置遊戲,desc=隱藏 YouTube 遊戲服務
 blockShorts = switch,false,tag=隱藏短片按鈕,desc=隱藏 YouTube Shorts 按鈕
-blockStore = switch,false,tag=隱藏商品櫥窗,desc=隱藏影片下方及頻道頁商品推廣
+blockStore = switch,false,tag=隱藏商品櫥窗,desc=隱藏影片下方同頻道頁嘅商品推廣
 blockUpload = switch,false,tag=隱藏上傳按鈕,desc=隱藏 YouTube 上傳按鈕
 blockVerticalLive = switch,false,tag=隱藏豎屏直播,desc=隱藏主頁豎屏直播
 jumpAhead = switch,false,tag=精彩跳轉,desc=解鎖 Premium Jump Ahead
 onTheGo = switch,false,tag=通勤模式,desc=解鎖 Premium On-the-go（預設關閉）
-homeFeedPatch = switch,true,tag=首頁信息流補強,desc=額外清理首頁 Sponsored 廣告
+homeFeedPatch = switch,true,tag=首頁資訊流補強,desc=額外清理首頁 Sponsored 廣告
 captionLang = select,"zh-Hant","off","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文
-translateNode = select,"Proxy","AI","Facebook","Talkatone","APNS","DIRECT",tag=字幕翻譯策略組,desc=翻譯請求經邊個策略組去 Google，預設 Proxy
-lyricLang = select,"off","zh-Hans","zh-Hant","en","ja","ko",tag=歌詞翻譯語言,desc=YouTube Music 歌詞翻譯，預設關閉
-playbackRegion = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放請求地區,desc=original 保持原地區，只修改播放請求的 gl 參數，出口 IP 不變，不影響去廣告
-enableLog = switch,false,tag=日誌,desc=開啟腳本日誌輸出，預設關閉，要查問題先開
+translateNode = select,"Proxy","AI","Facebook","Talkatone","APNS","DIRECT",tag=字幕翻譯策略組,desc=翻譯請求經邊個策略組去 Google，預設係 Proxy
+lyricLang = select,"off","zh-Hans","zh-Hant","en","ja","ko",tag=歌詞翻譯語言,desc=YouTube Music 歌詞翻譯，預設係關閉
+playbackRegion = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放請求地區,desc=original 保持原地區，淨係改播放請求嘅 gl 參數，出口 IP 唔變，唔影響去廣告
+enableLog = switch,false,tag=日誌,desc=開啟腳本日誌輸出，預設係關閉，要查問題先好開
 
 [Rule]
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT

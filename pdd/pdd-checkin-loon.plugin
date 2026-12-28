@@ -1,17 +1,17 @@
 #!name=拼多多打卡
-#!desc=自动获取CK，每日08:00自动完成百亿补贴会员打卡和消费券点亮。导入后打开拼多多App进百亿补贴会员打卡页一次抓登录凭证，再进一次百亿补贴消费券页抓点亮入口参数。bb為老公專屬製作。
+#!desc=自動抓 CK，每日 08:00 自動完成百億補貼會員打卡同消費券點亮。匯入之後打開拼多多 App，入一次百億補貼會員打卡頁抓登入憑證，再入一次百億補貼消費券頁抓點亮入口參數。bb為老公專屬製作。
 #!author=Carmen
 #!homepage=https://github.com/Carmen-bb/loon-plugins
 #!icon=https://iili.io/o52Mdge.png
-#!category=签到
+#!category=簽到
 
 [Argument]
-PDD_CAPTURE = switch,true,tag=获取CK,desc=开启后打开拼多多时自动抓取并保存登录凭证；抓到后可关闭
-PDD_SIGN = switch,true,tag=自动签到,desc=开启后每天08:00自动打卡；关闭则只做消费券点亮
-PDD_LIGHT = switch,true,tag=消费券点亮,desc=开启后打卡后自动做浏览任务点亮百亿补贴消费券；需先打开一次百亿补贴消费券页抓入口参数
+PDD_CAPTURE = switch,true,tag=抓取 CK,desc=開啟之後，打開拼多多嗰陣會自動抓取同儲存登入憑證；抓到之後可以關閉
+PDD_SIGN = switch,true,tag=自動簽到,desc=開啟之後每日 08:00 自動打卡；關閉就淨係做消費券點亮
+PDD_LIGHT = switch,true,tag=消費券點亮,desc=開啟之後，打完卡會自動做瀏覽任務點亮百億補貼消費券；要先打開一次百億補貼消費券頁抓入口參數
 
 [Script]
-http-request ^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/ script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/pdd/pdd-checkin-loon.js, tag=拼多多抓取CK, timeout=10, argument=[{PDD_CAPTURE}]
+http-request ^https:\/\/(?:m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/ script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/pdd/pdd-checkin-loon.js, tag=拼多多抓取 CK, timeout=10, argument=[{PDD_CAPTURE}]
 cron "0 8 * * *" script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/pdd/pdd-checkin-loon.js, tag=拼多多打卡, timeout=180, argument=[{PDD_SIGN},{PDD_LIGHT}]
 
 [Mitm]
