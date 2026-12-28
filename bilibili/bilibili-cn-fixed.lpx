@@ -25,6 +25,7 @@ bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議設定
 optimizeCdn=switch,true,tag=優化 CDN（國內）
 cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，配合 BTR 多線程自動揀最快，唔使手動揀
 btr=switch,false,tag=BTR 多線程下載（已停用：原腳本 timeout 單位錯誤會令播放卡死，唔好開啟）
+blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字幕檔案，人工 CC 字幕唔受影響
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
 [Rule]
@@ -46,6 +47,7 @@ DEST-PORT,8000,REJECT-NO-DROP
 DEST-PORT,8082,REJECT-NO-DROP
 
 [Rewrite]
+request if ${blockAiSubtitle} == true && ${url} ~= /^https?:\/\/(?:aisubtitle\.hdslb\.com|subtitle\.bilibili\.com)\// then reject(404)
 request if ${url} ~= /^http:\/\/((?:upos|proxy)-[^\/]+\.bilivideo\.com\/upgcxcode\/.*)$/ as biliHttps then redirect(302, "https://${biliHttps.1}")
 request if ${url} ~= /^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\?/ then reject_dict(200)
@@ -79,4 +81,4 @@ response if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bil
 request if ${url} ~= /^https?:\/\/[^/]+\.bilivideo\.com\/upgcxcode\// then script("https://cdn.jsdelivr.net/gh/95Virgo/loon-@main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="嗶哩嗶哩 BTR"
 
 [MitM]
-hostname = grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
+hostname = aisubtitle.hdslb.com, subtitle.bilibili.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
