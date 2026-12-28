@@ -2119,7 +2119,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
   }
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
+    { blockGames = true, blockVerticalLive = false, jumpAhead = false, blockStore = true, blockAi = true, onTheGo = false } = {},
   ) {
     let changed = transformMenus(message);
     if (onTheGo)
