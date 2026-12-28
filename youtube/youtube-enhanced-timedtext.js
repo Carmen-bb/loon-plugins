@@ -368,6 +368,16 @@
   }
 
   async function translateXml(body, config, stats, cache) {
+    // Carmen: merge srv3 <s> segments inside each <p> so captions show on one line
+    body = body.replace(/<p([^>]*)>([\s\S]*?)<\/p>/g, function (all, attrs, inner) {
+      var segs = [];
+      var m;
+      var re = /<s[^>]*>([^<]*)<\/s>/g;
+      while ((m = re.exec(inner))) segs.push(m[1]);
+      if (segs.length <= 1) return all;
+      var merged = segs.join(" ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      return "<p" + attrs + "><s>" + merged + "</s></p>";
+    });
     var refs = [];
     var texts = [];
     var pattern = />([^<]+)</g;
