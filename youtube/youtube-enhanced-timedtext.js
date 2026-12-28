@@ -421,7 +421,7 @@
       var cleaned = probe
         .replace(/[\[\(（【]\s*(music|音樂|音乐)\s*[\]\)）】]/gi, "")
         .replace(/[♪♫]+/g, "")
-        .replace(/\s{2,}/g, " ")
+        .replace(/\s+/g, " ")
         .replace(/^\s+|\s+$/g, "");
       // Carmen: single-sentence captions - keep only the latest sentence
       var sentences = cleaned.match(/[^。！？.!?]+[。！？.!?]?/g) || [];
@@ -429,7 +429,7 @@
       if (sentences.length > 1 && cleaned.length > 18) {
         cleaned = sentences[sentences.length - 1];
       }
-      if (cleaned !== probe.trim()) {
+      if (cleaned !== probe) {
         changed++;
         return ">" + xmlEscape(cleaned) + "<";
       }
