@@ -594,8 +594,89 @@ function __stashTrHttpGet(url, httpClient) {
   });
 }
 
+
+function __stashTrHttpPost(url, body, httpClient) {
+  return new Promise(function (resolve) {
+    if (!httpClient || typeof httpClient.post !== "function") return resolve(null);
+    var isStash = typeof $environment !== "undefined" && $environment && $environment["stash-version"];
+    var isLoon = !isStash && typeof $loon === "string";
+    var settled = false;
+    var timer = 0;
+    if (typeof setTimeout === "function") {
+      timer = setTimeout(function () {
+        if (!settled) { settled = true; resolve(null); }
+      }, 9000);
+    }
+    try {
+      httpClient.post({
+        url: url,
+        headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
+        body: body,
+        timeout: isLoon ? 8000 : 8
+      }, function (error, response, data) {
+        if (settled) return;
+        settled = true;
+        if (timer && typeof clearTimeout === "function") clearTimeout(timer);
+        if (error || !response || Number(response.status) !== 200) return resolve(null);
+        if (typeof data === "string") return resolve(data);
+        if (data && typeof data.body === "string") return resolve(data.body);
+        resolve(data ? String(data) : null);
+      });
+    } catch (error) {
+      if (!settled) {
+        settled = true;
+        if (timer && typeof clearTimeout === "function") clearTimeout(timer);
+        resolve(null);
+      }
+    }
+  });
+}
+
+// DeepL for every language except Cantonese (yue), which stays on Google.
+async function __stashTrTranslateDeepL(text, language, httpClient) {
+  var map = { "zh-Hans": "ZH", "zh-Hant": "ZH-HANT", "en": "EN", "ja": "JA", "ko": "KO" };
+  var target = map[language];
+  if (!target) return null;
+  var lines = text.split("\n");
+  var segments = [];
+  var source = "";
+  for (var i = 0; i < lines.length; i += 40) {
+    var batch = lines.slice(i, i + 40);
+    var payload = {
+      jsonrpc: "2.0",
+      method: "LMT_handle_texts",
+      params: {
+        texts: batch.map(function (line) { return { text: line, requestAlternatives: 0 }; }),
+        splitting: "newlines",
+        lang: { source_lang_user_selected: "auto", target_lang: target },
+        timestamp: Date.now(),
+        commonJobParams: { wasSpoken: false, transcribe_as: "" }
+      },
+      id: Math.floor(Math.random() * 100000000)
+    };
+    var body = await __stashTrHttpPost("https://www2.deepl.com/jsonrpc", JSON.stringify(payload), httpClient);
+    if (!body) return null;
+    var data;
+    try { data = JSON.parse(body); } catch (error) { return null; }
+    var texts = data && data.result && data.result.texts;
+    if (!Array.isArray(texts) || texts.length !== batch.length) return null;
+    for (var j = 0; j < texts.length; j++) {
+      segments.push(texts[j] && typeof texts[j].text === "string" ? texts[j].text : "");
+    }
+    if (!source && data.result && typeof data.result.lang === "string") {
+      source = data.result.lang.toLowerCase();
+    }
+  }
+  if (!segments.length) return null;
+  return { segments: segments, source: source };
+}
+
 async function __stashTrTranslateText(text, language, httpClient, logger) {
   if (!httpClient || !text || !text.trim()) return null;
+  if (language !== "yue") {
+    var deepl = await __stashTrTranslateDeepL(text, language, httpClient);
+    if (deepl) return deepl;
+  }
   var chunks = __stashTrSplit(text, 1800);
   var segments = [];
   var source = "";

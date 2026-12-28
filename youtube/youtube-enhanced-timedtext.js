@@ -230,6 +230,50 @@
     return out;
   }
 
+
+  function deeplTarget(language) {
+    var map = { "zh-Hans": "ZH", "zh-Hant": "ZH-HANT", "en": "EN", "ja": "JA", "ko": "KO" };
+    return map[language] || null;
+  }
+
+  // DeepL for every language except Cantonese (yue), which DeepL does not
+  // support; Cantonese stays on Google. Any DeepL failure falls back to Google.
+  function requestDeepL(lines, config, stats) {
+    var target = deeplTarget(config.target);
+    if (!target) return Promise.resolve(null);
+    var payload = {
+      jsonrpc: "2.0",
+      method: "LMT_handle_texts",
+      params: {
+        texts: lines.map(function (line) { return { text: line, requestAlternatives: 0 }; }),
+        splitting: "newlines",
+        lang: { source_lang_user_selected: "auto", target_lang: target },
+        timestamp: Date.now(),
+        commonJobParams: { wasSpoken: false, transcribe_as: "" }
+      },
+      id: Math.floor(Math.random() * 100000000)
+    };
+    return postForm("https://www2.deepl.com/jsonrpc", {
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0"
+    }, JSON.stringify(payload), config.timeout).then(function (result) {
+      if (!result.ok) return null;
+      var data;
+      try { data = JSON.parse(result.text); } catch (error) { return null; }
+      var texts = data && data.result && data.result.texts;
+      if (!Array.isArray(texts) || texts.length !== lines.length) return null;
+      var out = [];
+      for (var i = 0; i < texts.length; i++) {
+        var value = texts[i] && typeof texts[i].text === "string"
+          ? texts[i].text.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
+        if (!value && lines[i].replace(/^\s+|\s+$/g, "")) return null;
+        out.push(value);
+      }
+      stats.ok++;
+      return out;
+    });
+  }
+
   function requestGoogle(lines, config, stats) {
     var body = lines.map(function (line) { return "q=" + encodeURIComponent(line); }).join("&");
     var url = config.endpoint + "?client=gtx&sl=auto&tl=" + encodeURIComponent(config.targetCode);
@@ -277,6 +321,10 @@
         stats.skipped++;
         return null;
       }
+      if (config.target !== "yue") {
+        var deepl = await requestDeepL(batch.lines, config, stats);
+        if (deepl) return deepl;
+      }
       return await requestGoogle(batch.lines, config, stats);
     });
     var output = new Array(lines.length);
@@ -293,7 +341,7 @@
     return output;
   }
 
-  var CACHE_PREFIX = "YouTube.Stash.google.xml.v1.";
+  var CACHE_PREFIX = "YouTube.Stash.deepl-google.xml.v2.";
   var CACHE_MAX = 3000;
 
   function loadCache(key) {
@@ -415,6 +463,7 @@
 
     var config = {
       endpoint: "https://translate.googleapis.com/translate_a/t",
+      target: target,
       targetCode: targetCode(target),
       batchSize: 80,
       concurrency: 3,
