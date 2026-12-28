@@ -186,7 +186,7 @@
           body: body,
           timeout: isLoon ? timeoutSeconds * 1000 : timeoutSeconds
         };
-        if (isLoon) if (translateNode && translateNode !== "DIRECT") requestOptions.node = translateNode;
+        if (isLoon) if (translateNode && translateNode !== "DIRECT" && translateNode !== "PROXY") requestOptions.node = translateNode;
         httpClient.post(requestOptions, function (error, httpResponse, data) {
           if (settled) return;
           settled = true;
