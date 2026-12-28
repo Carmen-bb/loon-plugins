@@ -44,6 +44,7 @@
     var map = {
       "关闭翻译": "off", "关闭": "off", "off": "off",
       "简体中文": "zh-Hans", "简中": "zh-Hans", "zh-Hans": "zh-Hans", "zh-CN": "zh-Hans",
+      "粵語": "yue", "廣東話": "yue", "yue": "yue",
       "繁體中文": "zh-Hant", "繁体中文": "zh-Hant", "繁中": "zh-Hant", "zh-Hant": "zh-Hant", "zh-TW": "zh-Hant",
       "英语": "en", "英文": "en", "en": "en",
       "日语": "ja", "日文": "ja", "ja": "ja",

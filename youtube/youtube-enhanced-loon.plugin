@@ -18,9 +18,9 @@ blockStore = switch,false,tag=隱藏商品櫥窗,desc=隱藏影片下方同頻�
 blockUpload = switch,false,tag=隱藏上傳按鈕,desc=隱藏 YouTube 上傳按鈕
 blockVerticalLive = switch,false,tag=隱藏豎屏直播,desc=隱藏主頁豎屏直播
 homeFeedPatch = switch,true,tag=首頁資訊流補強,desc=額外清理首頁 Sponsored 廣告
-captionLang = select,"zh-Hant","off","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文
+captionLang = select,"zh-Hant","yue","off","zh-Hans","en","ja","ko",tag=字幕翻譯語言,desc=預設繁體中文，yue 係粵語（廣東話）
 translateNode = select,"Proxy","AI","Facebook","Talkatone","APNS","DIRECT",tag=字幕翻譯策略組,desc=翻譯請求經邊個策略組去 Google，預設係 Proxy
-lyricLang = select,"off","zh-Hans","zh-Hant","en","ja","ko",tag=歌詞翻譯語言,desc=YouTube Music 歌詞翻譯，預設係關閉
+lyricLang = select,"off","zh-Hans","zh-Hant","yue","en","ja","ko",tag=歌詞翻譯語言,desc=YouTube Music 歌詞翻譯，預設係關閉
 playbackRegion = select,"original","CN","HK","TW","US","JP","KR","SG","GB","DE","RU",tag=播放請求地區,desc=original 保持原地區，淨係改播放請求嘅 gl 參數，出口 IP 唔變，唔影響去廣告
 enableLog = switch,false,tag=日誌,desc=開啟腳本日誌輸出，預設係關閉，要查問題先好開
 
