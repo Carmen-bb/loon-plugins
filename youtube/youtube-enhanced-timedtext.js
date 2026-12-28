@@ -466,7 +466,7 @@
     var contentEncoding = header(response.headers || {}, "content-encoding");
     var originalLength = body ? encoder.encode(body).length : -1;
 
-    if (target === "off" || !body || !body.replace(/^\s+|\s+$/g, "")) {
+    if (options.autoShowTranslation === false || target === "off" || !body || !body.replace(/^\s+|\s+$/g, "")) {
       log("script=timedtext target=" + target + " result=pass reason=" + (target === "off" ? "off" : "empty") + " bodyLen=" + originalLength + "|done");
       return done({});
     }
