@@ -429,7 +429,7 @@
       // Carmen: hide music markers like [Music] / [音樂] / ♪, inline or standalone
       var probe = String(replacement || text);
       var cleaned = probe
-        .replace(/[\[\(（【]\s*(music|音樂|音乐)\s*[\]\)）】]/gi, "")
+        .replace(/[\[\(（【]\s*(music|音樂|音乐|喘息|鼓掌|笑聲|笑声|掌聲|掌声|歡呼|欢呼|哭聲|哭声|嘆息|叹息|咳嗽|尖叫|applause|laughter|cheering|sigh|gasp|cough|screaming|crying)\s*[\]\)）】]/gi, "")
         .replace(/[♪♫]+/g, "")
         .replace(/\s+/g, " ")
         .replace(/^\s+|\s+$/g, "");
