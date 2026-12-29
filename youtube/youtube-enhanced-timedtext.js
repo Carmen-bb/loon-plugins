@@ -196,17 +196,18 @@
       }
       try {
         // Loon $httpClient timeout is in milliseconds; Egern/Stash use seconds.
-        // On Loon, route the translate request via the Proxy policy group so
-        // it reaches Google through the proxy instead of a direct route.
+        // On Loon, do not pass PROXY as a node name: the plugin rule for the
+        // translate domains exposes the policy-group picker, and the request
+        // follows the group chosen there.
         var isLoon = typeof $loon === "string";
-        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "Proxy";
+        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "PROXY";
         var requestOptions = {
           url: url,
           headers: headers,
           body: body,
           timeout: isLoon ? timeoutSeconds * 1000 : timeoutSeconds
         };
-        if (isLoon) if (translateNode && translateNode !== "DIRECT") requestOptions.node = translateNode;
+        if (isLoon) if (translateNode && translateNode !== "DIRECT" && translateNode !== "PROXY") requestOptions.node = translateNode;
         httpClient.post(requestOptions, function (error, httpResponse, data) {
           if (settled) return;
           settled = true;
@@ -464,7 +465,7 @@
     var options = parseArgument();
     // Default to traditional Chinese if the plugin argument did not arrive.
     var target = normalizeLanguage(options.captionLang || "zh-Hant");
-    try { globalThis.__ytTranslateNode = options.translateNode || "Proxy"; } catch (e) {}
+    try { globalThis.__ytTranslateNode = options.translateNode || "PROXY"; } catch (e) {}
     var response = typeof $response === "undefined" ? {} : ($response || {});
     var originalBody = response.body;
     var body = textOf(originalBody);
