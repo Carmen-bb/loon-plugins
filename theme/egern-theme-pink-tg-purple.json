@@ -9,8 +9,8 @@
       "light": "#FFFFFF"
     },
     "blue": {
-      "dark": "#F595CC",
-      "light": "#EB6CA4"
+      "dark": "#FFD166",
+      "light": "#E6B84F"
     },
     "cyan": {
       "dark": "#B388FF",
@@ -25,8 +25,8 @@
       "light": "#F2F2F7"
     },
     "indigo": {
-      "dark": "#F595CC",
-      "light": "#EB6CA4"
+      "dark": "#FFD166",
+      "light": "#E6B84F"
     },
     "orange": {
       "dark": "#FF9F4A",
@@ -49,16 +49,16 @@
       "light": null
     },
     "teal": {
-      "dark": "#FFD166",
-      "light": "#E6B84F"
+      "dark": "#45C2C9",
+      "light": "#2FB0B7"
     },
     "tertiaryGroupedBackground": {
       "dark": "#2C2C2E",
       "light": "#F2F2F7"
     },
     "yellow": {
-      "dark": "#45C2C9",
-      "light": "#2FB0B7"
+      "dark": "#FFD166",
+      "light": "#E6B84F"
     }
   },
   "name": "粉"
