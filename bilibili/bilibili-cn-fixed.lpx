@@ -1,7 +1,7 @@
 # 修復說明：原版 BTR 腳本 $httpClient timeout 以秒計算，但 Loon 單位係毫秒，
 # 分片請求 15ms 即超時並大量重試，令播放器卡死。修復版預設停用 BTR，
 # 並移除 *.bilivideo.com MITM，避免解密影片流量；去廣告/CDN優化/空降助手保留。
-#!name=嗶哩嗶哩增強（國內 CDN 版·修復版）
+#!name=BiliBili
 #!author=Carmen
 #!desc=冇廣告嘅嗶哩嗶哩真係超正。空降助手策略喺下面自己填。bb為老公專屬製作。
 #!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
@@ -23,7 +23,7 @@ bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
 bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議填代理策略組名
 optimizeCdn=switch,true,tag=優化 CDN（國內）
-cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，唔使手動揀
+cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=CDN 節點,desc=自動揀國內節點
 blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字幕檔案，人工 CC 字幕唔受影響
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
