@@ -3,7 +3,7 @@
 # 並移除 *.bilivideo.com MITM，避免解密影片流量；去廣告/CDN優化/空降助手保留。
 #!name=嗶哩嗶哩增強（國內 CDN 版·修復版）
 #!author=Carmen
-#!desc=冇廣告嘅嗶哩嗶哩真係超正。空降助手策略指向下面「代理指向的策略」揀嘅策略組。bb為老公專屬製作。
+#!desc=冇廣告嘅嗶哩嗶哩真係超正。空降助手策略喺下面自己填。bb為老公專屬製作。
 #!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!homepage=https://github.com/Carmen-bb/loon-plugins
 #!tag=Enhancement
@@ -21,6 +21,7 @@ purifyComment=switch,true,tag=過濾置頂留言廣告
 optimizeRequest=switch,true,tag=優化留言區載入
 bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
+bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議填代理策略組名
 optimizeCdn=switch,true,tag=優化 CDN（國內）
 cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，配合 BTR 多線程自動揀最快，唔使手動揀
 btr=switch,false,tag=BTR 多線程下載（已停用：原腳本 timeout 單位錯誤會令播放卡死，唔好開啟）
@@ -28,7 +29,6 @@ blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字�
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
 [Rule]
-DOMAIN,bsb.prts.cc,PROXY
 DOMAIN,dns.google,REJECT
 DOMAIN,api.biliapi.com,REJECT
 DOMAIN,app.biliapi.com,REJECT
@@ -71,7 +71,7 @@ response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/resource\/show\/skin\?/
 
 [Script]
 request if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-protobuf-request.js", {${purifyComment}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${optimizeRequest}, tag="嗶哩嗶哩請求"
-request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(?:unite)?\.v1\.View\/ViewProgress)$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-protobuf-request.js", {${bsbHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${bsb}, tag="嗶哩嗶哩空降助手"
+request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(?:unite)?\.v1\.View\/ViewProgress)$/ then script("https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-protobuf-request.js", {${bsbHost}, ${bsbPolicy}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${bsb}, tag="嗶哩嗶哩空降助手"
 response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?|account\/(?:mine(?:\/ipad)?|myinfo)))\?/ then script("https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.json.js", {${showCreatorHub}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with requires_body=true, timeout=8, tag="嗶哩嗶哩 JSON"
 response if ${url} ~= /^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\?/ then script("https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.json.js") with requires_body=true, tag="嗶哩嗶哩直播"
 response if ${url} ~= /^https:\/\/www\.bilibili\.com\/blackboard\/era\/[^?]+\.html\?/ then script("https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/webpage.bilibili.js") with requires_body=true, tag="嗶哩嗶哩網頁"
