@@ -7,7 +7,7 @@
     if (!__env || typeof __env !== "object") return;
     var __arg = {};
     try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
-    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","lyricLang","enableLog"].forEach(function (k) {
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","captionAutoShow","lyricLang","enableLog"].forEach(function (k) {
       if (__env[k] !== undefined && __env[k] !== "") {
         __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
       }
@@ -311,7 +311,7 @@
     return output;
   }
 
-  var CACHE_PREFIX = "YouTube.Stash.google.xml.v1.";
+  var CACHE_PREFIX = "YouTube.Stash.google.xml.v2.";
   var CACHE_MAX = 3000;
 
   function loadCache(key) {
@@ -337,77 +337,65 @@
     } catch (error) {}
   }
 
+  function cleanCaption(probe) {
+    var cleaned = String(probe || "")
+      .replace(/[\[\(（【]\s*(music|音樂|音乐)\s*[\]\)）】]/gi, "")
+      .replace(/[♪♫]+/g, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/^\s+|\s+$/g, "");
+    var sentences = cleaned.match(/[^。！？.!?]+[。！？.!?]?/g) || [];
+    sentences = sentences.map(function (x) { return x.trim(); }).filter(Boolean);
+    if (sentences.length > 1 && cleaned.length > 18) {
+      cleaned = sentences[sentences.length - 1];
+    }
+    return cleaned;
+  }
+
   async function translateXml(body, config, stats, cache) {
-    var refs = [];
-    var texts = [];
-    var pattern = />([^<]+)</g;
-    var match;
-    while ((match = pattern.exec(body))) {
-      var text = xmlDecode(match[1]);
-      if (!looksLikeXmlText(text)) continue;
-      refs.push(match);
-      texts.push(text);
+    // srv3 auto-captions split one line into many <s> word fragments.
+    // Translate the whole <p> line at once, never fragment by fragment,
+    // otherwise the result is garbled mixed-language pieces.
+    var blocks = [];
+    var pPattern = /<p(\s[^>]*)?>([\s\S]*?)<\/p>/g;
+    var pm;
+    while ((pm = pPattern.exec(body))) {
+      var inner = pm[2];
+      var text = xmlDecode(inner.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""));
+      text = text.replace(/\s+/g, " ").trim();
+      blocks.push({ full: pm[0], attrs: pm[1] || "", inner: inner, text: text });
     }
+    if (!blocks.length) return { body: body, lines: 0, translated: 0, cacheHits: 0, misses: 0 };
+    var texts = blocks.map(function (b) { return b.text; }).filter(function (x) { return looksLikeXmlText(x); });
     if (!texts.length) return { body: body, lines: 0, translated: 0, cacheHits: 0, misses: 0 };
-
-    var mapped = new Array(texts.length);
-    var missIndexes = [];
+    var mapped = {};
     var missTexts = [];
-    for (var i = 0; i < texts.length; i++) {
-      // Carmen: do not skip Chinese lines - simplified captions must also
-      // go through translation so they come back in traditional (zh-TW).
-      var cached = Object.prototype.hasOwnProperty.call(cache, texts[i]) ? cache[texts[i]] : undefined;
-      if (typeof cached === "string" && cached) {
-        mapped[i] = cached;
-        stats.cacheHits++;
-      } else {
-        missIndexes.push(i);
-        missTexts.push(texts[i]);
-      }
-    }
+    var seen = {};
+    texts.forEach(function (text) {
+      if (seen[text]) return;
+      seen[text] = true;
+      var cached = Object.prototype.hasOwnProperty.call(cache, text) ? cache[text] : undefined;
+      if (typeof cached === "string" && cached) { mapped[text] = cached; stats.cacheHits++; }
+      else missTexts.push(text);
+    });
     stats.misses = missTexts.length;
-
     if (missTexts.length) {
       var translated = await translateMisses(missTexts, config, stats);
-      for (var j = 0; j < missTexts.length; j++) {
-        if (translated[j]) {
-          // Cache even unchanged lines (e.g. already-traditional captions)
-          // so they are not re-sent for translation on every caption load.
-          mapped[missIndexes[j]] = translated[j];
-          cache[missTexts[j]] = translated[j];
-        }
-      }
+      missTexts.forEach(function (text, j) {
+        if (translated[j]) { mapped[text] = translated[j]; cache[text] = translated[j]; }
+      });
       saveCache(config.cacheKey, cache);
     }
-
-    var index = 0;
     var changed = 0;
-    var output = body.replace(/>([^<]+)</g, function (all, inner) {
-      var text = xmlDecode(inner);
-      if (!looksLikeXmlText(text)) return all;
-      var replacement = mapped[index++];
-      // Carmen: hide music markers like [Music] / [音樂] / ♪, inline or standalone
-      var probe = String(replacement || text);
-      var cleaned = probe
-        .replace(/[\[\(（【]\s*(music|音樂|音乐)\s*[\]\)）】]/gi, "")
-        .replace(/[♪♫]+/g, "")
-        .replace(/\s{2,}/g, " ")
-        .replace(/^\s+|\s+$/g, "");
-      // Carmen: single-sentence captions - keep only the latest sentence
-      var sentences = cleaned.match(/[^。！？.!?]+[。！？.!?]?/g) || [];
-      sentences = sentences.map(function (x) { return x.trim(); }).filter(Boolean);
-      if (sentences.length > 1 && cleaned.length > 18) {
-        cleaned = sentences[sentences.length - 1];
-      }
-      if (cleaned !== probe.trim()) {
-        changed++;
-        return ">" + xmlEscape(cleaned) + "<";
-      }
-      if (replacement && replacement !== text) {
-        changed++;
-        return ">" + xmlEscape(replacement) + "<";
-      }
-      return all;
+    var index = 0;
+    var output = body.replace(/<p(\s[^>]*)?>([\s\S]*?)<\/p>/g, function (all, attrs, inner) {
+      var block = blocks[index++];
+      if (!block || !looksLikeXmlText(block.text)) return all;
+      var replacement = mapped[block.text];
+      var cleaned = cleanCaption(replacement || block.text);
+      if (!cleaned) return "<p" + (attrs || "") + "></p>";
+      if (cleaned === block.text) return all;
+      changed++;
+      return "<p" + (attrs || "") + ">" + xmlEscape(cleaned) + "</p>";
     });
     return { body: output, lines: texts.length, translated: changed, cacheHits: stats.cacheHits, misses: missTexts.length };
   }

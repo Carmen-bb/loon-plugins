@@ -7,7 +7,7 @@
     if (!__env || typeof __env !== "object") return;
     var __arg = {};
     try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
-    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","lyricLang","enableLog"].forEach(function (k) {
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","captionAutoShow","lyricLang","enableLog"].forEach(function (k) {
       if (__env[k] !== undefined && __env[k] !== "") {
         __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
       }

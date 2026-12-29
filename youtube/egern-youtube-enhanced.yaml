@@ -10,7 +10,7 @@
 # 5. 腳本係 Surge 相容寫法（$request/$response/$done），靠 Egern 相容層執行，未經真機驗證；
 #    唔好同其他 YouTube 去廣告模組同時開。改完參數要殺 YouTube App 再重開。
 name: YouTube 去廣告增強版（Egern）
-description: 由 your98k/Rule-Hub Stash 覆寫 v1.3.4 轉換：YouTube 去廣告與增強，12 項參數。單一模組連結匯入，腳本經 GitHub 永久連結載入。bb為老公專屬製作。
+description: 由 your98k/Rule-Hub Stash 覆寫 v1.3.4 轉換：YouTube 去廣告與增強，字幕自動顯示（預設開）並自動翻譯（繁體／粵語可選）。單一模組連結匯入，腳本經 GitHub 永久連結載入。bb為老公專屬製作。
 author: Carmen
 homepage: https://github.com/Carmen-bb/loon-plugins
 open_url: https://apps.apple.com/app/id544007664
@@ -27,6 +27,7 @@ compat_arguments:
   onTheGo: 'false'
   homeFeedPatch: 'true'
   captionLang: zh-Hant
+  captionAutoShow: 'true'
   lyricLang: 'off'
   enableLog: 'false'
 compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁撳開關就得，唔使打字。
@@ -52,6 +53,8 @@ compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁�
   首頁信息流補強（homeFeedPatch）：額外清理首頁 Sponsored 廣告、空殼與分隔線；如遇誤刪可關閉，預設開
 
   日誌（enableLog）：開啟腳本日誌輸出，預設關閉，要查問題先開，預設關
+
+  字幕自動顯示（captionAutoShow）：播放時自動顯示字幕，預設開
 
   字幕翻譯語言（captionLang）：預設繁體中文，可選 off/yue（粵語）/zh-Hant/zh-Hans/en/ja/ko
 
@@ -134,6 +137,13 @@ env_schema:
     options:
       - "true"
       - "false"
+  captionAutoShow:
+    name: 字幕自動顯示
+    description: 播放時自動顯示字幕，預設開啟
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
   captionLang:
     name: 字幕翻譯語言
     description: 字幕翻譯成邊種語言，預設繁體中文；yue 為粵語，off 為關閉翻譯
@@ -171,7 +181,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.response
@@ -182,7 +192,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.key
@@ -193,7 +203,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.ump
@@ -204,7 +214,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 - http_response:
     name: YouTube.Egern.timedtext
@@ -215,7 +225,7 @@ scriptings:
     binary_body: true
     max_size: 10485760
     arguments:
-      _compat.$argument: '{"captionLang":"{{{captionLang}}}","enableLog":{{{enableLog}}}}'
+      _compat.$argument: '{"captionLang":"{{{captionLang}}}","captionAutoShow":{{{captionAutoShow}}},"enableLog":{{{enableLog}}}}'
     update_interval: 2592000
 mitm:
   hostnames:

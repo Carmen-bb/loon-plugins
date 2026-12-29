@@ -7,7 +7,7 @@
     if (!__env || typeof __env !== "object") return;
     var __arg = {};
     try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
-    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","lyricLang","enableLog"].forEach(function (k) {
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","captionAutoShow","lyricLang","enableLog"].forEach(function (k) {
       if (__env[k] !== undefined && __env[k] !== "") {
         __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
       }
@@ -918,12 +918,50 @@ function __stashTrNormalizeLanguage(value) {
   return map[text] || text || "off";
 }
 
+function __stashTrAutoShowCaptions(bytes, language, depth) {
+  if (depth > 12) return { bytes: bytes, changed: false };
+  var fields = __stashTrParse(bytes, 0, bytes.length);
+  if (!fields) return { bytes: bytes, changed: false };
+  var changed = false;
+  for (var i = 0; i < fields.length; i++) {
+    var field = fields[i];
+    if (field.wire !== 2) continue;
+    var payload = bytes.subarray(field.dataStart, field.dataEnd);
+    var done = false;
+    if (__stashTrContainsAscii(payload, "/api/timedtext")) {
+      try {
+        var captions = __stashTrCaptions(payload, language);
+        if (captions && !__stashTrSame(captions, payload)) {
+          field.raw = __stashTrField(field.no, captions);
+          changed = true;
+          done = true;
+        }
+      } catch (error) {}
+    }
+    if (!done) {
+      var nested = __stashTrAutoShowCaptions(payload, language, depth + 1);
+      if (nested.changed) {
+        field.raw = __stashTrField(field.no, nested.bytes);
+        changed = true;
+      }
+    }
+  }
+  return { bytes: changed ? __stashTrConcat(fields.map(function (f) { return f.raw; })) : bytes, changed: changed };
+}
+
 async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
   if (!(bytes instanceof Uint8Array) || !bytes.length) return bytes;
   var captionLanguage = __stashTrNormalizeLanguage(options && options.captionLang);
   var lyricLanguage = __stashTrNormalizeLanguage(options && options.lyricLang);
   var output = bytes;
   try {
+    /* 字幕自動顯示 (default on): force the translated caption track as the
+       default chosen track so captions show without tapping CC. */
+    if (options && options.captionAutoShow !== false && captionLanguage && captionLanguage !== "off" &&
+        /\/(?:player|next|get_watch)(?:\?|$)/.test(url)) {
+      var autoShown = __stashTrAutoShowCaptions(output, captionLanguage, 0);
+      if (autoShown.changed) output = autoShown.bytes;
+    }
     /* Caption translation is handled by the timedtext response translator. */
     if (lyricLanguage && lyricLanguage !== "off" && /\/browse(?:\?|$)/.test(url) && __stashTrContainsAscii(output, "MPLYt")) {
       var lyrics = await __stashTrRewriteAsync(output, 465160965, function (payload) {
@@ -971,7 +1009,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
         if (translateBody && !(translateStatus >= 300)) {
           var translated = await __stashTranslateBody(
             translateBody,
-            { captionLang: captionLanguage, lyricLang: lyricLanguage },
+            { captionLang: captionLanguage, lyricLang: lyricLanguage, captionAutoShow: __stashOption("captionAutoShow", true) },
             translateUrl,
             typeof $httpClient === "undefined" ? null : $httpClient,
             __stashRealConsole
