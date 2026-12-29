@@ -1,0 +1,121 @@
+# YouTube 去廣告增強版 — Egern 模組
+# 來源：https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/YouTube-ADBlock-Enhanced.stoverride (v1.3.4, 2026-11-01)
+# 轉換說明：
+# 1. 單一模組：script_url 指向遠端 .js 連結，唔使本地放腳本，匯入模組連結即可。
+# 2. 12 項 Stash 原生參數轉做 compat_arguments，預設值同原版一致，喺模組參數度改 true/false 或語言。
+#    注意 captionLang 預設 zh-Hans（原版預設），想要繁體改 zh-Hant。
+# 3. Stash mock 404 轉做 url_rewrites reject；MITM 主機名照原版。
+# 4. 原版 QUIC 攔截規則 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT
+#    Egern 模組冇等價寫法，未放入；建議主配置開 block_quic: true 代替。
+# 5. 腳本係 Surge 相容寫法（$request/$response/$done），靠 Egern 相容層執行，未經真機驗證；
+#    唔好同其他 YouTube 去廣告模組同時開。改完參數要殺 YouTube App 再重開。
+name: YouTube 去廣告增強版（Egern）
+description: 由 your98k/Rule-Hub Stash 覆寫 v1.3.4 轉換：YouTube 去廣告與增強，12 項參數。單一模組連結匯入，腳本經 GitHub 永久連結載入。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+open_url: https://apps.apple.com/app/id544007664
+icon: play.rectangle.fill
+compat_arguments:
+  autoHd: 'false'
+  blockAi: 'false'
+  blockGames: 'false'
+  blockShorts: 'false'
+  blockStore: 'false'
+  blockUpload: 'false'
+  blockVerticalLive: 'false'
+  jumpAhead: 'false'
+  onTheGo: 'false'
+  homeFeedPatch: 'true'
+  captionLang: zh-Hant
+  lyricLang: 'off'
+  enableLog: 'false'
+compat_arguments_desc: 'autoHd：自动最高画质（自动选择 YouTube 最高画质），預設 false，true 開啟 / false 關閉
+
+  blockAi：隐藏智能助手（用于隐藏 YouTube 智能助手），預設 false，true 開啟 / false 關閉
+
+  blockGames：隐藏内置游戏（用于隐藏 YouTube 游戏服务），預設 false，true 開啟 / false 關閉
+
+  blockShorts：隐藏短片按钮（用于隐藏 YouTube 短片按钮），預設 false，true 開啟 / false 關閉
+
+  blockStore：隐藏商品橱窗（用于隐藏视频下方以及 YouTuber 主页中的商品推广），預設 false，true 開啟 / false 關閉
+
+  blockUpload：隐藏上传按钮（用于隐藏 YouTube 上传按钮），預設 false，true 開啟 / false 關閉
+
+  blockVerticalLive：隐藏竖屏直播（用于隐藏 YouTube 主页中的竖屏直播），預設 false，true 開啟 / false 關閉
+
+  jumpAhead：开启精彩跳转（解锁 YouTube Premium Jump Ahead 按钮），預設 false，true 開啟 / false 關閉
+
+  onTheGo：开启通勤模式（解锁 YouTube Premium On-the-go 模式），預設 false，true 開啟 / false 關閉
+
+  homeFeedPatch：首页信息流补强（额外清理首页 Sponsored 广告、空壳与分隔线；如遇误删可关闭），預設 true，true 開啟 / false 關閉
+
+  captionLang：字幕翻译语言（通过 YouTube 原生 tlang 参数请求已翻译字幕；关闭则保留原文），預設 zh-Hans，可選 off/zh-Hans/zh-Hant/en/ja/ko
+
+  lyricLang：歌词翻译语言（YouTube Music 歌词逐行翻译（可选，仍调用 Google Translate）；默认关闭，避免额外请求），預設 off，可選 off/zh-Hans/zh-Hant/en/ja/ko'
+url_rewrites:
+- match: ^https?://(?:s\.youtube\.com/api/stats/ads|www\.youtube\.com/(?:pagead|pcs)/)
+  location: http://reject/
+scriptings:
+- http_request:
+    name: YouTube.Egern.request
+    match: ^https?://(?:(?:youtubei\.googleapis\.com/youtubei/v1/(?:player/ad_break|log_event))|(?:[A-Za-z0-9_-]+\.googlevideo\.com/(?:initplayback|videoplayback)))(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-request.js
+    timeout: 15
+    body_required: true
+    binary_body: true
+    max_size: 10485760
+    arguments:
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+    update_interval: 2592000
+- http_response:
+    name: YouTube.Egern.response
+    match: ^https?://youtubei\.googleapis\.com/youtubei/v1/(?:navigation/resolve_url|browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch)(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-response.js
+    timeout: 10
+    body_required: true
+    binary_body: true
+    max_size: 10485760
+    arguments:
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+    update_interval: 2592000
+- http_response:
+    name: YouTube.Egern.key
+    match: ^https?://youtubei\.googleapis\.com/youtubei/v1/(?:config|log_event)(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-key.js
+    timeout: 10
+    body_required: true
+    binary_body: true
+    max_size: 10485760
+    arguments:
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+    update_interval: 2592000
+- http_response:
+    name: YouTube.Egern.ump
+    match: ^https?://[A-Za-z0-9_-]+\.googlevideo\.com/initplayback(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-ump.js
+    timeout: 10
+    body_required: true
+    binary_body: true
+    max_size: 10485760
+    arguments:
+      _compat.$argument: '{"autoHd":{{{autoHd}}},"blockAi":{{{blockAi}}},"blockGames":{{{blockGames}}},"blockShorts":{{{blockShorts}}},"blockStore":{{{blockStore}}},"blockUpload":{{{blockUpload}}},"blockVerticalLive":{{{blockVerticalLive}}},"jumpAhead":{{{jumpAhead}}},"onTheGo":{{{onTheGo}}},"homeFeedPatch":{{{homeFeedPatch}}},"captionLang":"{{{captionLang}}}","lyricLang":"{{{lyricLang}}}","enableLog":{{{enableLog}}}}'
+    update_interval: 2592000
+- http_response:
+    name: YouTube.Egern.timedtext
+    match: ^https?://(?:www\.|m\.|music\.)?youtube\.com/api/timedtext(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/youtube/youtube-enhanced-timedtext.js
+    timeout: 10
+    body_required: true
+    binary_body: true
+    max_size: 10485760
+    arguments:
+      _compat.$argument: '{"captionLang":"{{{captionLang}}}","enableLog":{{{enableLog}}}}'
+    update_interval: 2592000
+mitm:
+  hostnames:
+  - rr*.googlevideo.com
+  - s.youtube.com
+  - www.youtube.com
+  - youtubei.googleapis.com
+  - m.youtube.com
+  - music.youtube.com
