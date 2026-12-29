@@ -1,3 +1,21 @@
+/* Egern env_schema toggles: merge env vars (if exposed) into $argument, env wins. */
+(function () {
+  try {
+    var __env = (typeof $env !== "undefined" && $env) ||
+      (typeof Egern !== "undefined" && Egern && Egern.env) ||
+      (typeof ctx !== "undefined" && ctx && ctx.env) || null;
+    if (!__env || typeof __env !== "object") return;
+    var __arg = {};
+    try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","lyricLang","enableLog"].forEach(function (k) {
+      if (__env[k] !== undefined && __env[k] !== "") {
+        __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
+      }
+    });
+    $argument = JSON.stringify(__arg);
+  } catch (e) {}
+})();
+
 /* YouTube timedtext XML -> Google Translate (translate_a/t) subtitle translator.
  * Stash response script.
  *
@@ -44,7 +62,6 @@
     var map = {
       "关闭翻译": "off", "关闭": "off", "off": "off",
       "简体中文": "zh-Hans", "简中": "zh-Hans", "zh-Hans": "zh-Hans", "zh-CN": "zh-Hans",
-      "粵語": "yue", "廣東話": "yue", "yue": "yue",
       "繁體中文": "zh-Hant", "繁体中文": "zh-Hant", "繁中": "zh-Hant", "zh-Hant": "zh-Hant", "zh-TW": "zh-Hant",
       "英语": "en", "英文": "en", "en": "en",
       "日语": "ja", "日文": "ja", "ja": "ja",
@@ -179,14 +196,14 @@
         // On Loon, route the translate request via the Proxy policy group so
         // it reaches Google through the proxy instead of a direct route.
         var isLoon = typeof $loon === "string";
-        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "PROXY";
+        var translateNode = (typeof globalThis !== "undefined" && globalThis.__ytTranslateNode) ? globalThis.__ytTranslateNode : "Proxy";
         var requestOptions = {
           url: url,
           headers: headers,
           body: body,
           timeout: isLoon ? timeoutSeconds * 1000 : timeoutSeconds
         };
-        if (isLoon) if (translateNode && translateNode !== "DIRECT" && translateNode !== "PROXY") requestOptions.node = translateNode;
+        if (isLoon) if (translateNode && translateNode !== "DIRECT") requestOptions.node = translateNode;
         httpClient.post(requestOptions, function (error, httpResponse, data) {
           if (settled) return;
           settled = true;
@@ -228,50 +245,6 @@
       out.push(value);
     }
     return out;
-  }
-
-
-  function deeplTarget(language) {
-    var map = { "zh-Hans": "ZH", "zh-Hant": "ZH-HANT", "en": "EN", "ja": "JA", "ko": "KO" };
-    return map[language] || null;
-  }
-
-  // DeepL for every language except Cantonese (yue), which DeepL does not
-  // support; Cantonese stays on Google. Any DeepL failure falls back to Google.
-  function requestDeepL(lines, config, stats) {
-    var target = deeplTarget(config.target);
-    if (!target) return Promise.resolve(null);
-    var payload = {
-      jsonrpc: "2.0",
-      method: "LMT_handle_texts",
-      params: {
-        texts: lines.map(function (line) { return { text: line, requestAlternatives: 0 }; }),
-        splitting: "newlines",
-        lang: { source_lang_user_selected: "auto", target_lang: target },
-        timestamp: Date.now(),
-        commonJobParams: { wasSpoken: false, transcribe_as: "" }
-      },
-      id: Math.floor(Math.random() * 100000000)
-    };
-    return postForm("https://www2.deepl.com/jsonrpc", {
-      "Content-Type": "application/json",
-      "User-Agent": "Mozilla/5.0"
-    }, JSON.stringify(payload), config.timeout).then(function (result) {
-      if (!result.ok) return null;
-      var data;
-      try { data = JSON.parse(result.text); } catch (error) { return null; }
-      var texts = data && data.result && data.result.texts;
-      if (!Array.isArray(texts) || texts.length !== lines.length) return null;
-      var out = [];
-      for (var i = 0; i < texts.length; i++) {
-        var value = texts[i] && typeof texts[i].text === "string"
-          ? texts[i].text.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
-        if (!value && lines[i].replace(/^\s+|\s+$/g, "")) return null;
-        out.push(value);
-      }
-      stats.ok++;
-      return out;
-    });
   }
 
   function requestGoogle(lines, config, stats) {
@@ -321,10 +294,6 @@
         stats.skipped++;
         return null;
       }
-      if (config.target !== "yue") {
-        var deepl = await requestDeepL(batch.lines, config, stats);
-        if (deepl) return deepl;
-      }
       return await requestGoogle(batch.lines, config, stats);
     });
     var output = new Array(lines.length);
@@ -341,7 +310,7 @@
     return output;
   }
 
-  var CACHE_PREFIX = "YouTube.Stash.deepl-google.xml.v2.";
+  var CACHE_PREFIX = "YouTube.Stash.google.xml.v1.";
   var CACHE_MAX = 3000;
 
   function loadCache(key) {
@@ -368,16 +337,6 @@
   }
 
   async function translateXml(body, config, stats, cache) {
-    // Carmen: merge srv3 <s> segments inside each <p> so captions show on one line
-    body = body.replace(/<p([^>]*)>([\s\S]*?)<\/p>/g, function (all, attrs, inner) {
-      var segs = [];
-      var m;
-      var re = /<s[^>]*>([^<]*)<\/s>/g;
-      while ((m = re.exec(inner))) segs.push(m[1]);
-      if (segs.length <= 1) return all;
-      var merged = segs.join(" ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-      return "<p" + attrs + "><s>" + merged + "</s></p>";
-    });
     var refs = [];
     var texts = [];
     var pattern = />([^<]+)</g;
@@ -429,9 +388,9 @@
       // Carmen: hide music markers like [Music] / [音樂] / ♪, inline or standalone
       var probe = String(replacement || text);
       var cleaned = probe
-        .replace(/[\[\(（【]\s*(music|音樂|音乐|喘息|鼓掌|笑聲|笑声|掌聲|掌声|歡呼|欢呼|哭聲|哭声|嘆息|叹息|咳嗽|尖叫|applause|laughter|cheering|sigh|gasp|cough|screaming|crying)\s*[\]\)）】]/gi, "")
+        .replace(/[\[\(（【]\s*(music|音樂|音乐)\s*[\]\)）】]/gi, "")
         .replace(/[♪♫]+/g, "")
-        .replace(/\s+/g, " ")
+        .replace(/\s{2,}/g, " ")
         .replace(/^\s+|\s+$/g, "");
       // Carmen: single-sentence captions - keep only the latest sentence
       var sentences = cleaned.match(/[^。！？.!?]+[。！？.!?]?/g) || [];
@@ -439,7 +398,7 @@
       if (sentences.length > 1 && cleaned.length > 18) {
         cleaned = sentences[sentences.length - 1];
       }
-      if (cleaned !== probe) {
+      if (cleaned !== probe.trim()) {
         changed++;
         return ">" + xmlEscape(cleaned) + "<";
       }
@@ -458,7 +417,7 @@
     var options = parseArgument();
     // Default to traditional Chinese if the plugin argument did not arrive.
     var target = normalizeLanguage(options.captionLang || "zh-Hant");
-    try { globalThis.__ytTranslateNode = options.translateNode || "PROXY"; } catch (e) {}
+    try { globalThis.__ytTranslateNode = options.translateNode || "Proxy"; } catch (e) {}
     var response = typeof $response === "undefined" ? {} : ($response || {});
     var originalBody = response.body;
     var body = textOf(originalBody);
@@ -466,14 +425,13 @@
     var contentEncoding = header(response.headers || {}, "content-encoding");
     var originalLength = body ? encoder.encode(body).length : -1;
 
-    if (options.autoShowTranslation === false || target === "off" || !body || !body.replace(/^\s+|\s+$/g, "")) {
+    if (target === "off" || !body || !body.replace(/^\s+|\s+$/g, "")) {
       log("script=timedtext target=" + target + " result=pass reason=" + (target === "off" ? "off" : "empty") + " bodyLen=" + originalLength + "|done");
       return done({});
     }
 
     var config = {
       endpoint: "https://translate.googleapis.com/translate_a/t",
-      target: target,
       targetCode: targetCode(target),
       batchSize: 80,
       concurrency: 3,

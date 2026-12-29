@@ -29,29 +29,133 @@ compat_arguments:
   captionLang: zh-Hant
   lyricLang: 'off'
   enableLog: 'false'
-compat_arguments_desc: 'autoHd：自动最高画质（自动选择 YouTube 最高画质），預設 false，true 開啟 / false 關閉
+compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁撳開關就得，唔使打字。
 
-  blockAi：隐藏智能助手（用于隐藏 YouTube 智能助手），預設 false，true 開啟 / false 關閉
+  自動最高畫質（autoHd）：自動選擇 YouTube 最高畫質，預設關
 
-  blockGames：隐藏内置游戏（用于隐藏 YouTube 游戏服务），預設 false，true 開啟 / false 關閉
+  隱藏智能助手（blockAi）：隱藏 YouTube 智能助手，預設關
 
-  blockShorts：隐藏短片按钮（用于隐藏 YouTube 短片按钮），預設 false，true 開啟 / false 關閉
+  隱藏內置遊戲（blockGames）：隱藏 YouTube 遊戲服務，預設關
 
-  blockStore：隐藏商品橱窗（用于隐藏视频下方以及 YouTuber 主页中的商品推广），預設 false，true 開啟 / false 關閉
+  隱藏短片按鈕（blockShorts）：隱藏 YouTube Shorts 按鈕，預設關
 
-  blockUpload：隐藏上传按钮（用于隐藏 YouTube 上传按钮），預設 false，true 開啟 / false 關閉
+  隱藏商品櫥窗（blockStore）：隱藏影片下方及頻道頁商品推廣，預設關
 
-  blockVerticalLive：隐藏竖屏直播（用于隐藏 YouTube 主页中的竖屏直播），預設 false，true 開啟 / false 關閉
+  隱藏上傳按鈕（blockUpload）：隱藏 YouTube 上傳按鈕，預設關
 
-  jumpAhead：开启精彩跳转（解锁 YouTube Premium Jump Ahead 按钮），預設 false，true 開啟 / false 關閉
+  隱藏豎屏直播（blockVerticalLive）：隱藏主頁豎屏直播，預設關
 
-  onTheGo：开启通勤模式（解锁 YouTube Premium On-the-go 模式），預設 false，true 開啟 / false 關閉
+  精彩跳轉（jumpAhead）：解鎖 Premium Jump Ahead，預設關
 
-  homeFeedPatch：首页信息流补强（额外清理首页 Sponsored 广告、空壳与分隔线；如遇误删可关闭），預設 true，true 開啟 / false 關閉
+  通勤模式（onTheGo）：解鎖 Premium On-the-go（預設關閉），預設關
 
-  captionLang：字幕翻译语言（通过 YouTube 原生 tlang 参数请求已翻译字幕；关闭则保留原文），預設 zh-Hans，可選 off/zh-Hans/zh-Hant/en/ja/ko
+  首頁信息流補強（homeFeedPatch）：額外清理首頁 Sponsored 廣告、空殼與分隔線；如遇誤刪可關閉，預設開
 
-  lyricLang：歌词翻译语言（YouTube Music 歌词逐行翻译（可选，仍调用 Google Translate）；默认关闭，避免额外请求），預設 off，可選 off/zh-Hans/zh-Hant/en/ja/ko'
+  日誌（enableLog）：開啟腳本日誌輸出，預設關閉，要查問題先開，預設關
+
+  字幕翻譯語言（captionLang）：預設繁體中文，可選 off/zh-Hant/zh-Hans/en/ja/ko
+
+  歌詞翻譯語言（lyricLang）：預設關閉，可選 off/zh-Hant/zh-Hans/en/ja/ko'
+env_schema:
+  autoHd:
+    name: 自動最高畫質
+    description: 自動選擇 YouTube 最高畫質
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockAi:
+    name: 隱藏智能助手
+    description: 隱藏 YouTube 智能助手
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockGames:
+    name: 隱藏內置遊戲
+    description: 隱藏 YouTube 遊戲服務
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockShorts:
+    name: 隱藏短片按鈕
+    description: 隱藏 YouTube Shorts 按鈕
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockStore:
+    name: 隱藏商品櫥窗
+    description: 隱藏影片下方及頻道頁商品推廣
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockUpload:
+    name: 隱藏上傳按鈕
+    description: 隱藏 YouTube 上傳按鈕
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  blockVerticalLive:
+    name: 隱藏豎屏直播
+    description: 隱藏主頁豎屏直播
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  jumpAhead:
+    name: 精彩跳轉
+    description: 解鎖 Premium Jump Ahead
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  onTheGo:
+    name: 通勤模式
+    description: 解鎖 Premium On-the-go（預設關閉）
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  homeFeedPatch:
+    name: 首頁信息流補強
+    description: 額外清理首頁 Sponsored 廣告、空殼與分隔線；如遇誤刪可關閉
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  enableLog:
+    name: 日誌
+    description: 開啟腳本日誌輸出，預設關閉，要查問題先開
+    default_value: "false"
+    options:
+      - "true"
+      - "false"
+  captionLang:
+    name: 字幕翻譯語言
+    description: 字幕翻譯成邊種語言，預設繁體中文；off 為關閉翻譯
+    default_value: "zh-Hant"
+    options:
+      - "off"
+      - "zh-Hant"
+      - "zh-Hans"
+      - "en"
+      - "ja"
+      - "ko"
+  lyricLang:
+    name: 歌詞翻譯語言
+    description: YouTube Music 歌詞翻譯，預設關閉
+    default_value: "off"
+    options:
+      - "off"
+      - "zh-Hant"
+      - "zh-Hans"
+      - "en"
+      - "ja"
+      - "ko"
 url_rewrites:
 - match: ^https?://(?:s\.youtube\.com/api/stats/ads|www\.youtube\.com/(?:pagead|pcs)/)
   location: http://reject/

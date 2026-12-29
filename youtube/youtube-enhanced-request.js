@@ -1,3 +1,21 @@
+/* Egern env_schema toggles: merge env vars (if exposed) into $argument, env wins. */
+(function () {
+  try {
+    var __env = (typeof $env !== "undefined" && $env) ||
+      (typeof Egern !== "undefined" && Egern && Egern.env) ||
+      (typeof ctx !== "undefined" && ctx && ctx.env) || null;
+    if (!__env || typeof __env !== "object") return;
+    var __arg = {};
+    try { __arg = JSON.parse(typeof $argument === "string" ? $argument : "{}") || {}; } catch (e) { __arg = {}; }
+    ["autoHd","blockAi","blockGames","blockShorts","blockStore","blockUpload","blockVerticalLive","jumpAhead","onTheGo","homeFeedPatch","captionLang","lyricLang","enableLog"].forEach(function (k) {
+      if (__env[k] !== undefined && __env[k] !== "") {
+        __arg[k] = __env[k] === "true" ? true : __env[k] === "false" ? false : __env[k];
+      }
+    });
+    $argument = JSON.stringify(__arg);
+  } catch (e) {}
+})();
+
 /* Stash compatibility prelude: Base64 helpers used by the upstream scripts. */
 (function () {
   if (typeof Uint8Array.fromBase64 !== "function") {
