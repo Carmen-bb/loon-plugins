@@ -65,7 +65,8 @@
       "繁體中文": "zh-Hant", "繁体中文": "zh-Hant", "繁中": "zh-Hant", "zh-Hant": "zh-Hant", "zh-TW": "zh-Hant",
       "英语": "en", "英文": "en", "en": "en",
       "日语": "ja", "日文": "ja", "ja": "ja",
-      "韩语": "ko", "韩文": "ko", "ko": "ko"
+      "韩语": "ko", "韩文": "ko", "ko": "ko",
+      "粵語": "yue", "粤语": "yue", "廣東話": "yue", "广东话": "yue", "yue": "yue"
     };
     return map[text] || text || "off";
   }

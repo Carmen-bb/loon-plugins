@@ -148,6 +148,7 @@ var __stashTrLanguages = [
   ["ja", "日本語"],
   ["en", "English"],
   ["vi", "Tiếng Việt"],
+  ["yue", "粵語"],
   ["zh-Hant", "中文（繁體）"],
   ["zh-Hans", "中文（简体）"],
   ["und", "@VirgilClyne"]
@@ -907,7 +908,12 @@ function __stashTrNormalizeLanguage(value) {
     "ja": "ja",
     "韩语": "ko",
     "韩文": "ko",
-    "ko": "ko"
+    "ko": "ko",
+    "粵語": "yue",
+    "粤语": "yue",
+    "廣東話": "yue",
+    "广东话": "yue",
+    "yue": "yue"
   };
   return map[text] || text || "off";
 }

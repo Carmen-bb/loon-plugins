@@ -53,9 +53,9 @@ compat_arguments_desc: '參數同模組設定頁嘅開關一致，喺設定頁�
 
   日誌（enableLog）：開啟腳本日誌輸出，預設關閉，要查問題先開，預設關
 
-  字幕翻譯語言（captionLang）：預設繁體中文，可選 off/zh-Hant/zh-Hans/en/ja/ko
+  字幕翻譯語言（captionLang）：預設繁體中文，可選 off/yue（粵語）/zh-Hant/zh-Hans/en/ja/ko
 
-  歌詞翻譯語言（lyricLang）：預設關閉，可選 off/zh-Hant/zh-Hans/en/ja/ko'
+  歌詞翻譯語言（lyricLang）：預設關閉，可選 off/yue（粵語）/zh-Hant/zh-Hans/en/ja/ko'
 env_schema:
   autoHd:
     name: 自動最高畫質
@@ -136,10 +136,11 @@ env_schema:
       - "false"
   captionLang:
     name: 字幕翻譯語言
-    description: 字幕翻譯成邊種語言，預設繁體中文；off 為關閉翻譯
+    description: 字幕翻譯成邊種語言，預設繁體中文；yue 為粵語，off 為關閉翻譯
     default_value: "zh-Hant"
     options:
       - "off"
+      - "yue"
       - "zh-Hant"
       - "zh-Hans"
       - "en"
@@ -151,6 +152,7 @@ env_schema:
     default_value: "off"
     options:
       - "off"
+      - "yue"
       - "zh-Hant"
       - "zh-Hans"
       - "en"
