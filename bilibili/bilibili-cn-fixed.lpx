@@ -23,7 +23,7 @@ bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
 bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議填代理策略組名
 optimizeCdn=switch,true,tag=優化 CDN（國內）
-cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=CDN 節點,desc=自動揀國內節點
+cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=CDN
 blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字幕檔案，人工 CC 字幕唔受影響
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
