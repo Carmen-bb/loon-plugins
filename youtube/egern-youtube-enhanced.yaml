@@ -10,7 +10,7 @@
 # 5. 腳本係 Surge 相容寫法（$request/$response/$done），靠 Egern 相容層執行，未經真機驗證；
 #    唔好同其他 YouTube 去廣告模組同時開。改完參數要殺 YouTube App 再重開。
 name: YouTube 去廣告增強版（Egern）
-description: 由 your98k/Rule-Hub Stash 覆寫 v1.3.4 轉換：YouTube 去廣告與增強，字幕自動顯示（預設開）並自動翻譯（繁體／粵語可選）。單一模組連結匯入，腳本經 GitHub 永久連結載入。bb為老公專屬製作。
+description: YouTube 去廣告與增強，字幕自動顯示（預設開）並自動翻譯（繁體／粵語可選）。單一模組連結匯入，腳本經 GitHub 永久連結載入。bb為老公專屬製作。
 author: Carmen
 homepage: https://github.com/Carmen-bb/loon-plugins
 open_url: https://apps.apple.com/app/id544007664
