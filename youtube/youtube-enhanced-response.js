@@ -613,8 +613,87 @@ function __stashTrHttpGet(url, httpClient) {
   });
 }
 
+function __stashTrHttpPostJson(url, headers, body, httpClient) {
+  return new Promise(function (resolve) {
+    if (!httpClient || typeof httpClient.post !== "function") return resolve(null);
+    var isStash = typeof $environment !== "undefined" && $environment && $environment["stash-version"];
+    var isLoon = !isStash && typeof $loon === "string";
+    var settled = false;
+    var timer = 0;
+    if (typeof setTimeout === "function") {
+      timer = setTimeout(function () {
+        if (!settled) { settled = true; resolve(null); }
+      }, 9000);
+    }
+    try {
+      httpClient.post({
+        url: url,
+        headers: headers,
+        body: body,
+        timeout: isLoon ? 8000 : 8
+      }, function (error, response, data) {
+        if (settled) return;
+        settled = true;
+        if (timer && typeof clearTimeout === "function") clearTimeout(timer);
+        if (error || !response || Number(response.status) !== 200) return resolve(null);
+        if (typeof data === "string") return resolve(data);
+        if (data && typeof data === "object" && typeof data.body === "string") return resolve(data.body);
+        resolve(data ? String(data) : null);
+      });
+    } catch (error) {
+      if (!settled) {
+        settled = true;
+        if (timer && typeof clearTimeout === "function") clearTimeout(timer);
+        resolve(null);
+      }
+    }
+  });
+}
+
+// Cantonese (yue) goes to Google; every other language goes to DeepL
+// oneshot (no API key), falling back to Google when DeepL fails.
+async function __stashTrDeepL(text, language, httpClient) {
+  var payload = {
+    text: [text],
+    target_lang: language,
+    source_lang: "auto",
+    usage_type: "Translate",
+    app_information: {
+      os: "Chrome",
+      os_version: "120",
+      app_version: "1.0",
+      app_build: "1",
+      instance_id: "123e4567-e89b-42d3-a456-426614174000"
+    }
+  };
+  var body = await __stashTrHttpPostJson(
+    "https://oneshot-free.www.deepl.com/v1/translate",
+    {
+      "Content-Type": "application/json",
+      "Authorization": "None",
+      "Origin": "chrome-extension://cofdbpoegempjloogbagkncekinflcnj",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    JSON.stringify(payload),
+    httpClient
+  );
+  if (!body) return null;
+  try {
+    var data = JSON.parse(body);
+    var t = data && data.translations && data.translations[0];
+    if (t && typeof t.text === "string" && t.text.trim()) {
+      return { segments: t.text.split("\n"), source: t.detected_source_language || "" };
+    }
+  } catch (error) {}
+  return null;
+}
+
 async function __stashTrTranslateText(text, language, httpClient, logger) {
   if (!httpClient || !text || !text.trim()) return null;
+  if (language !== "yue") {
+    var viaDeepL = await __stashTrDeepL(text, language, httpClient);
+    if (viaDeepL) return viaDeepL;
+  }
   var chunks = __stashTrSplit(text, 1800);
   var segments = [];
   var source = "";

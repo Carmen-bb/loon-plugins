@@ -16,7 +16,9 @@
   } catch (e) {}
 })();
 
-/* YouTube timedtext XML -> Google Translate (translate_a/t) subtitle translator.
+/* YouTube timedtext XML subtitle translator: Cantonese (yue) via Google
+ * Translate, every other language via DeepL oneshot (no API key), with
+ * Google as fallback when DeepL fails.
  * Stash response script.
  *
  * Uses the same response strategy that the device diagnostics proved safe:
@@ -267,6 +269,57 @@
     });
   }
 
+  function deeplTarget(language) {
+    var map = { "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "en": "en", "ja": "ja", "ko": "ko" };
+    return map[language] || language;
+  }
+
+  function requestDeepL(lines, config, stats) {
+    var payload = {
+      text: lines,
+      target_lang: deeplTarget(config.target),
+      source_lang: "auto",
+      usage_type: "Translate",
+      app_information: {
+        os: "Chrome",
+        os_version: "120",
+        app_version: "1.0",
+        app_build: "1",
+        instance_id: "123e4567-e89b-42d3-a456-426614174000"
+      }
+    };
+    return postForm(
+      "https://oneshot-free.www.deepl.com/v1/translate",
+      {
+        "Content-Type": "application/json",
+        "Authorization": "None",
+        "Origin": "chrome-extension://cofdbpoegempjloogbagkncekinflcnj",
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      JSON.stringify(payload),
+      config.timeout
+    ).then(function (result) {
+      if (!result.ok) {
+        stats.fail++;
+        stats.lastStatus = result.status || result.reason;
+        return null;
+      }
+      var data;
+      try { data = JSON.parse(result.text); } catch (error) { stats.bad++; return null; }
+      var translations = data && data.translations;
+      if (!Array.isArray(translations) || translations.length !== lines.length) { stats.bad++; return null; }
+      var out = [];
+      for (var i = 0; i < translations.length; i++) {
+        var value = translations[i] && typeof translations[i].text === "string" ? translations[i].text : "";
+        value = value.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        if (!value && lines[i].replace(/^\s+|\s+$/g, "")) { stats.bad++; return null; }
+        out.push(value);
+      }
+      stats.ok++;
+      return out;
+    });
+  }
+
   async function mapLimit(items, limit, worker) {
     var results = new Array(items.length);
     var next = 0;
@@ -295,6 +348,11 @@
         stats.skipped++;
         return null;
       }
+      if (config.provider === "deepl") {
+        var viaDeepL = await requestDeepL(batch.lines, config, stats);
+        if (viaDeepL) return viaDeepL;
+        if (Date.now() > config.deadline) return null;
+      }
       return await requestGoogle(batch.lines, config, stats);
     });
     var output = new Array(lines.length);
@@ -311,7 +369,7 @@
     return output;
   }
 
-  var CACHE_PREFIX = "YouTube.Stash.google.xml.v2.";
+  var CACHE_PREFIX = "YouTube.Stash.translate.xml.v3.";
   var CACHE_MAX = 3000;
 
   function loadCache(key) {
@@ -421,8 +479,10 @@
 
     var config = {
       endpoint: "https://translate.googleapis.com/translate_a/t",
+      target: target,
+      provider: target === "yue" ? "google" : "deepl",
       targetCode: targetCode(target),
-      batchSize: 80,
+      batchSize: target === "yue" ? 80 : 20,
       concurrency: 3,
       timeout: 8,
       deadline: started + 18000,
