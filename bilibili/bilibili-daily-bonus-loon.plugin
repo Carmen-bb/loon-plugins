@@ -16,12 +16,13 @@
 script_QrCode = switch,false,tag=B站 Cookie（掃碼）,desc=係咪啟用掃碼抓 Cookie
 script_APP = switch,true,tag=B站 Cookie（APP）,desc=係咪啟用 APP 抓 Cookie
 bigPoint = switch,false,tag=#B站睇劇大積分,desc=係咪啟用睇劇大積分任務
+coin = switch,false,tag=是否投幣,desc=開啟先會每日投幣，關閉就唔投幣
 
 [Script]
-cron "30 7 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站每日等級任務, timeout=15
-cron "41 7 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站睇劇大積分, enable={bigPoint}, timeout=15
-http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站 Cookie（掃碼）, timeout=30, enable={script_QrCode}
-http-request ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/ClydeTime/BiliBili/main/js/BiliBiliDailyBonus.js, tag=B站 Cookie（APP）, enable={script_APP}
+cron "30 7 * * *" script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-daily-bonus.js, tag=B站每日等級任務, timeout=15, argument=[{coin}]
+cron "41 7 * * *" script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-daily-bonus.js, tag=B站睇劇大積分, enable={bigPoint}, timeout=15, argument=[{coin}]
+http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-daily-bonus.js, tag=B站 Cookie（掃碼）, timeout=30, enable={script_QrCode}
+http-request ^https?:\/\/app\.bilibili\.com\/x\/resource\/fingerprint\? script-path=https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/bilibili/bilibili-daily-bonus.js, tag=B站 Cookie（APP）, enable={script_APP}
 
 [Mitm]
 hostname = app.bilibili.com
