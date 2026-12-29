@@ -23,8 +23,7 @@ bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
 bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=預設直連，建議填代理策略組名
 optimizeCdn=switch,true,tag=優化 CDN（國內）
-cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，配合 BTR 多線程自動揀最快，唔使手動揀
-btr=switch,false,tag=BTR 多線程下載（已停用：原腳本 timeout 單位錯誤會令播放卡死，唔好開啟）
+cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=國內 CDN 節點（自動）,desc=固定阿里雲國內節點，唔使手動揀
 blockAiSubtitle=switch,true,tag=禁止 AI 字幕自動顯示,desc=封鎖 AI 字幕檔案，人工 CC 字幕唔受影響
 logLevel=select,"error","warn","info","debug","off",tag=日誌等級
 
@@ -78,7 +77,6 @@ response if ${url} ~= /^https:\/\/www\.bilibili\.com\/blackboard\/era\/[^?]+\.ht
 response if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(?:unite)?\.v1\.View\/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$/ then script("https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.protobuf.response.js", {${displayUpList}, ${purifyComment}, ${bsb}, ${optimizeCdn}, ${cdnHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=8, tag="嗶哩嗶哩 Protobuf"
 response if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.(?:dynamic\.v2\.Dynamic\/Dyn(?:AllPersonal|Video(?:Personal)?)|interface\.v1\.History\/CursorV2)$/ then script("https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.protobuf.response.js", {${cdnHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, enable=${optimizeCdn}, tag="嗶哩嗶哩 CDN"
 
-request if ${url} ~= /^https?:\/\/[^/]+\.bilivideo\.com\/upgcxcode\// then script("https://cdn.jsdelivr.net/gh/95Virgo/loon-@main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="嗶哩嗶哩 BTR"
 
 [MitM]
 hostname = aisubtitle.hdslb.com, subtitle.bilibili.com, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, www.bilibili.com, line3-h5-mobile-api.biligame.com
