@@ -1,0 +1,38 @@
+name: 蘋果 APNs 推送
+description: 將蘋果推送流量經代理行，改善推送延遲。規則直接寫喺模塊入面，唔會喺規則頁多一組。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+compat_arguments:
+  POLICY:
+    default: Proxy
+    description: 推送流量行邊個策略組
+rules:
+  - domain_suffix:
+      match: push.apple.com
+      policy: "{{{POLICY}}}"
+  - domain_suffix:
+      match: akadns.net
+      policy: "{{{POLICY}}}"
+  - domain_keyword:
+      match: apple.com.edgekey.net
+      policy: "{{{POLICY}}}"
+  - ip_cidr:
+      match: 17.249.0.0/16
+      policy: "{{{POLICY}}}"
+      no_resolve: true
+  - ip_cidr:
+      match: 17.252.0.0/16
+      policy: "{{{POLICY}}}"
+      no_resolve: true
+  - ip_cidr:
+      match: 17.57.144.0/22
+      policy: "{{{POLICY}}}"
+      no_resolve: true
+  - ip_cidr:
+      match: 17.188.128.0/18
+      policy: "{{{POLICY}}}"
+      no_resolve: true
+  - ip_cidr:
+      match: 17.188.20.0/23
+      policy: "{{{POLICY}}}"
+      no_resolve: true
