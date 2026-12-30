@@ -1,0 +1,66 @@
+name: BiliBili
+description: 嗶哩嗶哩去廣告規則，規則直接寫喺模塊入面，唔會喺規則頁多一組。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+rules:
+  - domain: { match: dns.google, policy: REJECT }
+  - domain: { match: api.biliapi.com, policy: REJECT }
+  - domain: { match: app.biliapi.com, policy: REJECT }
+  - domain: { match: api.biliapi.net, policy: REJECT }
+  - domain: { match: app.biliapi.net, policy: REJECT }
+  - domain_suffix: { match: mcdn.bilivideo.cn, policy: REJECT }
+  - domain_suffix: { match: mcdn.bilivideo.com, policy: REJECT }
+  - domain_suffix: { match: szbdyd.com, policy: REJECT }
+  - domain_suffix: { match: mountaintoys.cn, policy: REJECT }
+  - domain_keyword: { match: pcdn, policy: REJECT }
+  - domain_suffix: { match: aisubtitle.hdslb.com, policy: REJECT }
+  - dest_port: { match: "4480", policy: REJECT }
+  - dest_port: { match: "4483", policy: REJECT }
+  - dest_port: { match: "9102", policy: REJECT }
+  - dest_port: { match: "8000", policy: REJECT }
+  - dest_port: { match: "8082", policy: REJECT }
+url_rewrites:
+  - match: "^https?://(aisubtitle\\.hdslb\\.com|subtitle\\.bilibili\\.com)/"
+    location: "http://reject/"
+  - match: "^https://api\\.live\\.bilibili\\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\\?"
+    location: "http://reject-dict/"
+  - match: "^https://line3-h5-mobile-api\\.biligame\\.com/game/live/large_card_material\\?"
+    location: "http://reject-dict/"
+body_rewrites:
+  - response_jq:
+      match: "^https://app\\.bilibili\\.com/x/v2/splash/list\\?"
+      filter: '.data = {max_time:0,min_interval:31536000,pull_interval:31536000,keep_ids:[],show:[],list:[{}],splash_request_id:""}'
+  - response_jq:
+      match: "^https://app\\.bilibili\\.com/x/v2/search/square\\?"
+      filter: '.code = -404 | .message = "-404" | .data = null'
+  - response_jq:
+      match: "^https://api\\.bilibili\\.com/pgc/view/v2/app/season\\?"
+      filter: 'del(.data.payment)'
+  - response_jq:
+      match: "^https://app\\.bilibili\\.com/x/resource/show/skin\\?"
+      filter: 'del(.data.common_equip)'
+mitm:
+  hostnames:
+    - aisubtitle.hdslb.com
+    - subtitle.bilibili.com
+    - grpc.biliapi.net
+    - app.bilibili.com
+    - api.bilibili.com
+    - api.live.bilibili.com
+    - www.bilibili.com
+    - line3-h5-mobile-api.biligame.com
+scriptings:
+  - http_response:
+      name: bilibili-json
+      match: "^https://app\\.bilibili\\.com/x/(resource/show/tab/v2|v2/(splash/(show|event/list2)|feed/index(/story)?|account/(mine(/ipad)?|myinfo)))\\?"
+      script_url: https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.json.js
+      body_required: true
+      timeout: 8
+  - http_response:
+      name: bilibili-protobuf
+      match: "^https://(grpc\\.biliapi\\.net|app\\.bilibili\\.com)/bilibili\\."
+      script_url: https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/bilibili.protobuf.response.js
+      body_required: true
+      binary_body: true
+      timeout: 8
