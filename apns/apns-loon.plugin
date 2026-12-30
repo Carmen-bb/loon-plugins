@@ -2,6 +2,7 @@
 #!desc=將蘋果推送（APNs）流量經代理行，改善推送延遲。匯入之後要開關一次飛行模式，斷晒所有連接先會生效；如果仲唔得，去 Loon 設定開啟「包含所有網絡」同 APNs 相關開關。bb為老公專屬製作。
 #!author=Carmen
 #!homepage=https://github.com/Carmen-bb/loon-plugins
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Apple.png
 #!category=推送
 
 [Rule]
