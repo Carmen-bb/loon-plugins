@@ -3,9 +3,8 @@ description: 將蘋果推送流量經代理行，改善推送延遲。規則直�
 author: Carmen
 homepage: https://github.com/Carmen-bb/loon-plugins
 compat_arguments:
-  POLICY:
-    default: Proxy
-    description: 推送流量行邊個策略組
+  POLICY: "Proxy"
+compat_arguments_desc: "POLICY 係推送流量行嘅策略組名，預設 Proxy"
 rules:
   - domain_suffix:
       match: push.apple.com
