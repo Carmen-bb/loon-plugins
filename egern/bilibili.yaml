@@ -1,0 +1,22 @@
+name: BiliBili
+description: 嗶哩嗶哩去廣告規則，規則直接寫喺模塊入面，唔會喺規則頁多一組。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+rules:
+  - domain: { match: dns.google, policy: REJECT }
+  - domain: { match: api.biliapi.com, policy: REJECT }
+  - domain: { match: app.biliapi.com, policy: REJECT }
+  - domain: { match: api.biliapi.net, policy: REJECT }
+  - domain: { match: app.biliapi.net, policy: REJECT }
+  - domain_suffix: { match: mcdn.bilivideo.cn, policy: REJECT }
+  - domain_suffix: { match: mcdn.bilivideo.com, policy: REJECT }
+  - domain_suffix: { match: szbdyd.com, policy: REJECT }
+  - domain_suffix: { match: mountaintoys.cn, policy: REJECT }
+  - domain_keyword: { match: pcdn, policy: REJECT }
+  - domain_suffix: { match: aisubtitle.hdslb.com, policy: REJECT }
+  - dest_port: { match: "4480", policy: REJECT }
+  - dest_port: { match: "4483", policy: REJECT }
+  - dest_port: { match: "9102", policy: REJECT }
+  - dest_port: { match: "8000", policy: REJECT }
+  - dest_port: { match: "8082", policy: REJECT }
