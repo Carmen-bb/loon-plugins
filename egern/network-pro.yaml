@@ -1,0 +1,19 @@
+name: 網絡診斷雷達
+description: 網絡診斷小組件，支援透明背景。Env 填 BG_MODE=transparent 開透明，或 BG_COLOR=#RRGGBBAA 自訂背景色。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+env_schema:
+  BG_MODE:
+    type: string
+    description: 填 transparent 開透明背景
+  BG_COLOR:
+    type: string
+    description: 自訂背景色，例如 #00000080
+scriptings:
+  - generic:
+      name: network-pro
+      script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/egern/network-pro.js
+      timeout: 20
+widgets:
+  - name: 網絡診斷雷達
+    script_name: network-pro
