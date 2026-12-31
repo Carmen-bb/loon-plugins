@@ -1,0 +1,22 @@
+name: 去廣告規則（移除快手/抖音/Bilibili）
+description: AdRules 去廣告規則，已移除快手、抖音/字節及 Bilibili 相關規則 194 條。bb為老公專屬製作。
+author: Carmen
+homepage: https://github.com/Carmen-bb/loon-plugins
+icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Advertising.png
+rules:
+- rule_set:
+    match: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/rules/adrules-filtered-part1.list
+    policy: REJECT
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/rules/adrules-filtered-part2.list
+    policy: REJECT
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/rules/adrules-filtered-part3.list
+    policy: REJECT
+    update_interval: 86400
+- rule_set:
+    match: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/rules/adrules-filtered-part4.list
+    policy: REJECT
+    update_interval: 86400
