@@ -1,6 +1,3 @@
-# 修復說明：原版 BTR 腳本 $httpClient timeout 以秒計算，但 Loon 單位係毫秒，
-# 分片請求 15ms 即超時並大量重試，令播放器卡死。修復版預設停用 BTR，
-# 並移除 *.bilivideo.com MITM，避免解密影片流量；去廣告/CDN優化/空降助手保留。
 #!name=BiliBili
 #!author=Carmen
 #!desc=冇廣告嘅嗶哩嗶哩真係超正。空降助手策略喺下面自己填。bb為老公專屬製作。

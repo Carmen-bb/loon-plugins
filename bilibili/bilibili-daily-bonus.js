@@ -513,13 +513,10 @@ async function getFavUid() {
 			if (body?.code === 0) {
 				$.log("- 获取关注列表成功")
 				let like_list = body?.data?.list
-				//let $.name_list = new Array()
 				for (let i = 0; i < like_list.length; i ++) {
-					//$.name_list[i] = like_list[i].u$.name
 					like_uid_list[i] = like_list[i].mid
 				}
 				return like_uid_list
-				//$.log($.toStr($.name_list))
 			} else {
 				$.log("- 获取关注列表成失败")
 				$.log("- 原因 " + body?.message)
