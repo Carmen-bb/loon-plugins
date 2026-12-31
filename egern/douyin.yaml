@@ -2,72 +2,164 @@ name: 抖音去廣告
 description: 過濾抖音資訊流廣告同封鎖廣告 SDK 域名，用重寫封鎖，唔會喺規則頁多一組。bb為老公專屬製作。
 author: Carmen
 homepage: https://github.com/Carmen-bb/loon-plugins
-icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png"
+icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/TikTok.png
 url_rewrites:
-  - match: "^https?://dig\\.bdurl\\.net/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://[^/]*\\.pangolin-sdk-toutiao\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://ad\\.zijieapi\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://[^/]*\\.pangle\\.io/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log0-misc-alinc2\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log0-misc-hl\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log0-misc-lf\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log0-misc-lq\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log3-misc-lf\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log3-misc-lq\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log5-misc-lf\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log5-misc-lq\\.amemv\\.com/"
-    location: "http://reject/"
-    status_code: 302
-  - match: "^https?://log-hl\\.snssdk\\.com/"
-    location: "http://reject/"
-    status_code: 302
+- match: ^https?://dig\.bdurl\.net/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://[^/]*\.pangolin-sdk-toutiao\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ad\.zijieapi\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://[^/]*\.pangle\.io/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log0-misc-alinc2\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log0-misc-hl\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log0-misc-lf\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log0-misc-lq\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log3-misc-lf\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log3-misc-lq\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log5-misc-lf\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log5-misc-lq\.amemv\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log-hl\.snssdk\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads3\\-normal\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads3\\-normal\\-hl\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads3\\-normal\\-lf\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads3\\-normal\\-lq\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads5\\-normal\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads5\\-normal\\-hl\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads5\\-normal\\-lf\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://ads5\\-normal\\-lq\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao2\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao3\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao4\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao5\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://pangolin\\-sdk\\-toutiao1\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://pangolin\\-dsp\\-toutiao\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://applog\\.snssdk\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://applog\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://extlog\\.snssdk\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://xlog\\.snssdk\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://log\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://mon\\.snssdk\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://mon\\.zijieapi\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://pangolin\\.snssdk\\.com/
+  location: http://reject/
+  status_code: 302
+- match: ^https?://analytics\\.pangle\\-ads\\.com/
+  location: http://reject/
+  status_code: 302
 scriptings:
-  - http_response:
-      name: douyin-ads
-      match: "^https://(aweme[^/]*\\.snssdk\\.com|api5-normal-m\\.amemv\\.com)/aweme/v[12]/(feed|aweme/post|follow/feed|search/item|general/search)"
-      script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/douyin/douyin-ads.js
-      body_required: true
-      timeout: 10
+- http_response:
+    name: douyin-ads
+    match: ^https://(aweme[^/]*\.snssdk\.com|api5-normal-m\.amemv\.com)/aweme/v[12]/(feed|aweme/post|follow/feed|search/item|general/search)
+    script_url: https://raw.githubusercontent.com/Carmen-bb/loon-plugins/main/douyin/douyin-ads.js
+    body_required: true
+    timeout: 10
 mitm:
   hostnames:
-    - "aweme*.snssdk.com"
-    - api5-normal-m.amemv.com
-    - log.amemv.com
-    - log0-misc-alinc2.amemv.com
-    - log0-misc-hl.amemv.com
-    - log0-misc-lf.amemv.com
-    - log0-misc-lq.amemv.com
-    - log3-misc-lf.amemv.com
-    - log3-misc-lq.amemv.com
-    - log5-misc-lf.amemv.com
-    - log5-misc-lq.amemv.com
-    - dig.bdurl.net
-    - log-hl.snssdk.com
-    - "*.pangolin-sdk-toutiao.com"
-    - ad.zijieapi.com
-    - "*.pangle.io"
+  - aweme*.snssdk.com
+  - api5-normal-m.amemv.com
+  - log.amemv.com
+  - log0-misc-alinc2.amemv.com
+  - log0-misc-hl.amemv.com
+  - log0-misc-lf.amemv.com
+  - log0-misc-lq.amemv.com
+  - log3-misc-lf.amemv.com
+  - log3-misc-lq.amemv.com
+  - log5-misc-lf.amemv.com
+  - log5-misc-lq.amemv.com
+  - dig.bdurl.net
+  - log-hl.snssdk.com
+  - '*.pangolin-sdk-toutiao.com'
+  - ad.zijieapi.com
+  - '*.pangle.io'
+  - ads3-normal.zijieapi.com
+  - ads3-normal-hl.zijieapi.com
+  - ads3-normal-lf.zijieapi.com
+  - ads3-normal-lq.zijieapi.com
+  - ads5-normal.zijieapi.com
+  - ads5-normal-hl.zijieapi.com
+  - ads5-normal-lf.zijieapi.com
+  - ads5-normal-lq.zijieapi.com
+  - api-access.pangolin-sdk-toutiao2.com
+  - api-access.pangolin-sdk-toutiao3.com
+  - api-access.pangolin-sdk-toutiao4.com
+  - api-access.pangolin-sdk-toutiao5.com
+  - pangolin-sdk-toutiao1.com
+  - pangolin-dsp-toutiao.com
+  - applog.snssdk.com
+  - applog.zijieapi.com
+  - extlog.snssdk.com
+  - xlog.snssdk.com
+  - log.zijieapi.com
+  - mon.snssdk.com
+  - mon.zijieapi.com
+  - pangolin.snssdk.com
+  - analytics.pangle-ads.com
