@@ -1,7 +1,7 @@
 # Title: 去廣告規則（精選版）
 # Update: 2027-01-01 14:44:55(GMT+8)
 # bb為老公專屬製作：由 AdRules 原清單精選常用中國 app 及常用網站廣告域名
-# 只揀有名嘅常用 app/網站家族，共 2153 條；已排除快手及 Bilibili 相關規則
+# 只揀有名嘅常用 app/網站家族，共 2151 條；已排除快手及 Bilibili 相關規則
 # 來源: https://adrules.top/adrules.list
 # 用法: 加入規則集，策略揀 REJECT
 DOMAIN-SUFFIX,123.sogou.com
@@ -628,8 +628,6 @@ DOMAIN-SUFFIX,dmxleo.dailymotion.com
 DOMAIN-SUFFIX,dns.jd.com
 DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com
 DOMAIN-SUFFIX,dns.weibo.cn
-DOMAIN-SUFFIX,dns.weixin.qq.com.cn
-DOMAIN-SUFFIX,dns.weixin.qq.com
 DOMAIN-SUFFIX,doh.iqiyi.com
 DOMAIN-SUFFIX,dorangesource.alicdn.com
 DOMAIN-SUFFIX,dotcounter.douyucdn.cn
