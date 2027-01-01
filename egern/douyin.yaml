@@ -46,73 +46,73 @@ url_rewrites:
 - match: ^https?://log-hl\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads3\\-normal\\.zijieapi\\.com/
+- match: ^https?://ads3-normal\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads3\\-normal\\-hl\\.zijieapi\\.com/
+- match: ^https?://ads3-normal-hl\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads3\\-normal\\-lf\\.zijieapi\\.com/
+- match: ^https?://ads3-normal-lf\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads3\\-normal\\-lq\\.zijieapi\\.com/
+- match: ^https?://ads3-normal-lq\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads5\\-normal\\.zijieapi\\.com/
+- match: ^https?://ads5-normal\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads5\\-normal\\-hl\\.zijieapi\\.com/
+- match: ^https?://ads5-normal-hl\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads5\\-normal\\-lf\\.zijieapi\\.com/
+- match: ^https?://ads5-normal-lf\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://ads5\\-normal\\-lq\\.zijieapi\\.com/
+- match: ^https?://ads5-normal-lq\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao2\\.com/
+- match: ^https?://api-access\.pangolin-sdk-toutiao2\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao3\\.com/
+- match: ^https?://api-access\.pangolin-sdk-toutiao3\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao4\\.com/
+- match: ^https?://api-access\.pangolin-sdk-toutiao4\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://api\\-access\\.pangolin\\-sdk\\-toutiao5\\.com/
+- match: ^https?://api-access\.pangolin-sdk-toutiao5\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://pangolin\\-sdk\\-toutiao1\\.com/
+- match: ^https?://pangolin-sdk-toutiao1\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://pangolin\\-dsp\\-toutiao\\.com/
+- match: ^https?://pangolin-dsp-toutiao\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://applog\\.snssdk\\.com/
+- match: ^https?://applog\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://applog\\.zijieapi\\.com/
+- match: ^https?://applog\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://extlog\\.snssdk\\.com/
+- match: ^https?://extlog\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://xlog\\.snssdk\\.com/
+- match: ^https?://xlog\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://log\\.zijieapi\\.com/
+- match: ^https?://log\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://mon\\.snssdk\\.com/
+- match: ^https?://mon\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://mon\\.zijieapi\\.com/
+- match: ^https?://mon\.zijieapi\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://pangolin\\.snssdk\\.com/
+- match: ^https?://pangolin\.snssdk\.com/
   location: http://reject/
   status_code: 302
-- match: ^https?://analytics\\.pangle\\-ads\\.com/
+- match: ^https?://analytics\.pangle-ads\.com/
   location: http://reject/
   status_code: 302
 scriptings:
